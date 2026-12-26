@@ -1,0 +1,77 @@
+partdown 3
+assembly "Stackable board shelf" {
+  param length = 600 mm in 300..700 mm "Board length"
+  param width = 300 mm in 250..400 mm "Board depth"
+  param thick = 15 mm in 12..19 mm "Board thickness"
+  param plate = 14 mm in 10..18 mm "Leg thickness"
+  let inset = 55 mm / 1.41421356
+  let first = 100 mm + thick
+  let step = 180 mm + thick
+  let top = first + 3 * step
+
+  // The lowest level has the short legs.
+  use low = assembly("level_short.asm", length: length, width: width, thick: thick, plate: plate)
+  frame floor_place = place(origin: [0, 0, 100 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint low_place = fixed(floor_place, low.board.under, same_way: true)
+
+  // Each tall level stands on the board below. For more shelves, copy the last one and add a step.
+  use level_2 = assembly("level_tall.asm", length: length, width: width, thick: thick, plate: plate)
+  frame level_2_floor = place(origin: [0, 0, first + 0 * step + 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint level_2_place = fixed(level_2_floor, level_2.board.under, same_way: true)
+  use level_3 = assembly("level_tall.asm", length: length, width: width, thick: thick, plate: plate)
+  frame level_3_floor = place(origin: [0, 0, first + 1 * step + 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint level_3_place = fixed(level_3_floor, level_3.board.under, same_way: true)
+  use level_4 = assembly("level_tall.asm", length: length, width: width, thick: thick, plate: plate)
+  frame level_4_floor = place(origin: [0, 0, first + 2 * step + 180 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint level_4_place = fixed(level_4_floor, level_4.board.under, same_way: true)
+
+  frame front_left_top = place(origin: [-1 * (length / 2 - inset), -1 * (width / 2 - inset), top], z: [0, 0, 1], x: [1, -1, 0])
+  use front_left_foot_a = part("foot.part", plate: plate)
+  joint front_left_foot_a_place = fixed(low.front_left.foot_right, front_left_foot_a.seat, same_way: true)
+  use front_left_cap_a = part("cap.part", plate: plate)
+  joint front_left_cap_a_place = fixed(front_left_top, front_left_cap_a.seat, same_way: true, offset_a: place(origin: [69 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  use front_left_foot_b = part("foot.part", plate: plate)
+  joint front_left_foot_b_place = fixed(low.front_left.foot_left, front_left_foot_b.seat, same_way: true)
+  use front_left_cap_b = part("cap.part", plate: plate)
+  joint front_left_cap_b_place = fixed(front_left_top, front_left_cap_b.seat, same_way: true, offset_a: place(origin: [-69 mm, 0, 0], z: [0, 0, 1], x: [-1, 0, 0]))
+
+  frame front_right_top = place(origin: [1 * (length / 2 - inset), -1 * (width / 2 - inset), top], z: [0, 0, 1], x: [1, 1, 0])
+  use front_right_foot_a = part("foot.part", plate: plate)
+  joint front_right_foot_a_place = fixed(low.front_right.foot_right, front_right_foot_a.seat, same_way: true)
+  use front_right_cap_a = part("cap.part", plate: plate)
+  joint front_right_cap_a_place = fixed(front_right_top, front_right_cap_a.seat, same_way: true, offset_a: place(origin: [69 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  use front_right_foot_b = part("foot.part", plate: plate)
+  joint front_right_foot_b_place = fixed(low.front_right.foot_left, front_right_foot_b.seat, same_way: true)
+  use front_right_cap_b = part("cap.part", plate: plate)
+  joint front_right_cap_b_place = fixed(front_right_top, front_right_cap_b.seat, same_way: true, offset_a: place(origin: [-69 mm, 0, 0], z: [0, 0, 1], x: [-1, 0, 0]))
+
+  frame back_right_top = place(origin: [1 * (length / 2 - inset), 1 * (width / 2 - inset), top], z: [0, 0, 1], x: [-1, 1, 0])
+  use back_right_foot_a = part("foot.part", plate: plate)
+  joint back_right_foot_a_place = fixed(low.back_right.foot_right, back_right_foot_a.seat, same_way: true)
+  use back_right_cap_a = part("cap.part", plate: plate)
+  joint back_right_cap_a_place = fixed(back_right_top, back_right_cap_a.seat, same_way: true, offset_a: place(origin: [69 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  use back_right_foot_b = part("foot.part", plate: plate)
+  joint back_right_foot_b_place = fixed(low.back_right.foot_left, back_right_foot_b.seat, same_way: true)
+  use back_right_cap_b = part("cap.part", plate: plate)
+  joint back_right_cap_b_place = fixed(back_right_top, back_right_cap_b.seat, same_way: true, offset_a: place(origin: [-69 mm, 0, 0], z: [0, 0, 1], x: [-1, 0, 0]))
+
+  frame back_left_top = place(origin: [-1 * (length / 2 - inset), 1 * (width / 2 - inset), top], z: [0, 0, 1], x: [-1, -1, 0])
+  use back_left_foot_a = part("foot.part", plate: plate)
+  joint back_left_foot_a_place = fixed(low.back_left.foot_right, back_left_foot_a.seat, same_way: true)
+  use back_left_cap_a = part("cap.part", plate: plate)
+  joint back_left_cap_a_place = fixed(back_left_top, back_left_cap_a.seat, same_way: true, offset_a: place(origin: [69 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  use back_left_foot_b = part("foot.part", plate: plate)
+  joint back_left_foot_b_place = fixed(low.back_left.foot_left, back_left_foot_b.seat, same_way: true)
+  use back_left_cap_b = part("cap.part", plate: plate)
+  joint back_left_cap_b_place = fixed(back_left_top, back_left_cap_b.seat, same_way: true, offset_a: place(origin: [-69 mm, 0, 0], z: [0, 0, 1], x: [-1, 0, 0]))
+
+  // The top level is tied to the wall here. Every joint below needs a cable tie of its own.
+  use left_wall = part("wall_plate.part")
+  frame left_wall_place = place(origin: [-1 * (length / 2 - 87.6 mm), width / 2 + 31 mm, top + 5.5 mm], z: [0, 1, 0], x: [0, 0, 1])
+  joint left_wall_fix = fixed(left_wall_place, left_wall.back, same_way: true)
+
+  // The top level is tied to the wall here. Every joint below needs a cable tie of its own.
+  use right_wall = part("wall_plate.part")
+  frame right_wall_place = place(origin: [1 * (length / 2 - 87.6 mm), width / 2 + 31 mm, top + 5.5 mm], z: [0, 1, 0], x: [0, 0, 1])
+  joint right_wall_fix = fixed(right_wall_place, right_wall.back, same_way: true)
+}

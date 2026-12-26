@@ -1,0 +1,18 @@
+partdown 3
+part "Cap" {
+  material "PETG"
+  color "#33506b"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PLA"
+  param plate = 14 mm in 10..18 mm "Thickness of the leg"
+
+  // It covers a tongue of the top level. A cable tie through the tongue's slit and over the cap holds it on.
+  // why: the tab lies on the top board, so that a load on the board's corner can't tilt it.
+  sketch front_view on xy { outline = rect(21 mm, 18.5 mm, center: [69 mm, 9.25 mm], corner: [0.6 mm, 0.6 mm, 3 mm, 3 mm]) + rect(26 mm, 6 mm, center: [50 mm, 3 mm], corner: 1.5 mm) }
+  body = extrude(front_view, plate)
+  inner_corner = fillet(edges(body, vertical, concave), 4 mm)
+  sketch pocket_plan on xz { outline = polygon([[66 mm, 0], [72 mm, 0], [75 mm, 3 mm], [75 mm, plate - 3 mm], [72 mm, plate], [66 mm, plate], [63 mm, plate - 3 mm], [63 mm, 3 mm]]) }
+  pocket = cut(pocket_plan, depth: 15 mm)
+  frame print_bed = place(origin: [69 mm, 9 mm, 0], z: [0, 0, -1])
+  frame seat = place(origin: [69 mm, 0, plate / 2], z: [0, 1, 0], x: [1, 0, 0])
+}

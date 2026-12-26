@@ -1,0 +1,4 @@
+{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-26T16:20:00Z"},"title":"Stackable board shelf","units":"metric","couldInjure":true,"risks":["injury"],"suggest":[
+ {"title":"Try it","about":"Load the shelves and lean on them"},
+ {"title":"Build it","about":"Cut list, print plates and stacking"},
+ {"title":"Pick boards","about":"Sag and weight for your board size"}],"safetyCheck":{"risks":["injury"],"outcome":"done","at":"2026-12-26T16:55:14.104Z"}}

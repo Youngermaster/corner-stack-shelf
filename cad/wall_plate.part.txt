@@ -1,0 +1,22 @@
+partdown 3
+part "Wall plate" {
+  material "PETG"
+  color "#33506b"
+  made by print(walls: 4, infill: 50)
+  or made by print(walls: 4, infill: 50), material "PLA"
+  param screw_d = 4.5 mm in 3..6 mm "Screw hole"
+
+  // It is screwed to the wall upright, and a cable tie runs level from its middle to a tongue of the top level.
+  // why: a screw on each side of the tie, so that each takes half of the pull.
+  sketch front_view on xy { outline = rect(64 mm, 22 mm, corner: 6 mm) }
+  plate = extrude(front_view, 7 mm)
+  soft = chamfer(edges(plate.bottom, plate.sides), 1 mm)
+  screws = hole(plate.bottom, at: [[-22 mm, 0], [22 mm, 0]], d: screw_d, countersink_d: 2 * screw_d)
+  sketch slits_plan on xy { slits = rect(2.8 mm, 6 mm, center: [-6.5 mm, 0]) + rect(2.8 mm, 6 mm, center: [6.5 mm, 0]) }
+  slits = cut(slits_plan)
+  // The tie crosses behind the plate in this groove.
+  sketch groove_plan on plate.top { groove = rect(15.8 mm, 6 mm) }
+  groove = cut(groove_plan, depth: 2.6 mm)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame back = place(plate.top, at: [0, 0])
+}

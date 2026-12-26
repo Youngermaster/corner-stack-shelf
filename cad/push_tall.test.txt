@@ -1,0 +1,94 @@
+{
+ "title": "Pushed sideways",
+ "format": "5.159",
+ "target": 2.5,
+ "maxDeflection": "3 mm",
+ "body": "level_2.front_left",
+ "inputs": [
+  "level_2.board.mass + 15 kg"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=davhfds2166136261;axis=z;parts=cie9w,8,0 fhudp,2,0 fqvky,8,0 jilz2,11,1 qusya,4,2 y5yd5,4,1;jilz2:contact=-80,80,-80,80 0,208,195,208 0,14,0,14;qusya:contact=-80,80,-80,-80,80,80 0,208,0,180,0,195 0,14,0,0,14,14;y5yd5:contact=-80,80,-80,80 0,208,0,13 0,14,0,14;qusya:material=Melamine board;y5yd5:material=PETG;level_2.board.mass + 15 kg @ level_2.board.mass:g1:1917 @ level_2.board.mass+15000=16917;qusya:layout=720000,195,106.1,285,-256.2,160,208,14;making=1tbjeze;weighed=96qz1g,1o5yncp;#=kkf05i",
+  "touches": "0=1;0:qusya=0.85;0:y5yd5=1;1=1;1:qusya=0.84;1:y5yd5=1;2=0;3=0;4=1;4:qusya=1;5=1;5:qusya=1;6=0",
+  "strength": "formed=",
+  "answer": "source=davhfds2166136261;axis=z;solid=16055122;strength=752591957;up=[0,1,0];asked=833584577;seconds=22",
+  "edges": "16f4tiz=x 36~60 36~66 near min:36 min0:63|pocket flat [0.71,0,0.71] from [63,0,0] to [66,15,3] 0t7z-lpm3-141-@doi4;27r6j6=x -60~-36 -66~-36 near max:-36 max0:-63|pocket_left flat [-0.71,0,-0.71] from [-66,0,11] to [-63,15,14] 0t7z-lpm3-141-@bsfy;1qh10l0=y 180~195 0~199.1 middle min0:194.5 min1:180|hook flat [0,1,0] from [71.1,194.5,0] to [76,194.5,14] 0t7z-s0yb-41-bjnd-@jf28|leg flat [0,1,0] from [-62.71,180,0] to [62.71,180,14] 0t7z-5d2p-89-midy-7fal-@zizm;1lafoug=y 180~195 0~199.1 middle min0:194.5 min1:180|hook flat [0,1,0] from [71.1,194.5,0] to [76,194.5,14] 0t7z-s0yb-41-bjnd-@jf28|leg flat [0,1,0] from [-62.71,180,0] to [62.71,180,14] 0t7z-5d2p-89-midy-7fal-@zizm;sqhpai=x 45~45 -62.71~62.71 median min0:48.71 max1:-48.71,y 180~180 180~180 near min:180 min:180,z 7~7 0~14 middle min:0 max:14|hook flat [-0.71,0,-0.71] from [48.71,180,0] to [62.71,194.5,14] 0t7z-lpm3-141-@bvq8|hook_left flat [0.71,0,-0.71] from [-62.71,180,0] to [-48.71,194.5,14] 0t7z-lpm3-141-@3fm9;izxy7z=x -45~-45 -62.71~62.71 median max0:-48.71 min1:48.71,y 180~180 180~180 near min:180 min:180,z 7~7 0~14 middle min:0 max:14|hook_left flat [0.71,0,-0.71] from [-62.71,180,0] to [-48.71,194.5,14] 0t7z-lpm3-141-@3fm9|hook flat [-0.71,0,-0.71] from [48.71,180,0] to [62.71,194.5,14] 0t7z-lpm3-141-@bvq8;1udu91j=x 76~76 76~76 near min:76 min:76,y 184~184 174~194.5 middle min:174 max:194.5,z 7~7 0~14 middle min:0 max:14"
+ },
+ "partBox": [
+  [-80,0,0],
+  [80,208,14]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Right foot",
+   "faces": [
+    "leg flat [0,-1,0] from [36,0,0] to [66,0,14] 0t7z-u2h4-92-5tas-u8sm-@rdi2"
+   ],
+   "between": {
+    "x": ["36 mm","60 mm"]
+   }
+  },
+  {
+   "name": "Left foot",
+   "faces": [
+    "leg flat [0,-1,0] from [-66,0,0] to [-36,0,14] 0t7z-1g0m-92-k8el-4wnn-@hxx3"
+   ],
+   "between": {
+    "x": ["-60 mm","-36 mm"]
+   }
+  },
+  {
+   "name": "Held by the board, inside",
+   "faces": [
+    "tongue_left flat [0,0,-1] from [-80,0,0] to [80,199.1,0] 0t7z-rmna-21-s88o-meh7-@7o61"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["180 mm","195 mm"]
+   }
+  },
+  {
+   "name": "Held by the board, outside",
+   "faces": [
+    "tongue_left flat [0,0,1] from [-80,0,14] to [80,199.1,14] 0t7z-rmna-22-npez-728i-@4jxk"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["180 mm","195 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Shelves above, right",
+   "faces": [
+    "leg flat [0,1,0] from [-62.71,180,0] to [62.71,180,14] 0t7z-5d2p-89-midy-7fal-@zizm"
+   ],
+   "spot": ["45 mm","180 mm","7 mm"],
+   "force": [0,"-137.5 N",0],
+   "supports": false
+  },
+  {
+   "name": "Shelves above, left",
+   "faces": [
+    "leg flat [0,1,0] from [-62.71,180,0] to [62.71,180,14] 0t7z-5d2p-89-midy-7fal-@zizm"
+   ],
+   "spot": ["-45 mm","180 mm","7 mm"],
+   "force": [0,"-137.5 N",0],
+   "supports": false
+  },
+  {
+   "name": "Sideways push",
+   "faces": [
+    "leg flat [1,0,0] from [76,174,0] to [76,194.5,14] 0t7z-win1-100-mmjv-2olz-@npst"
+   ],
+   "spot": ["76 mm","184 mm","7 mm"],
+   "force": ["-50 N",0,0],
+   "supports": false
+  }
+ ]
+}

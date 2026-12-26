@@ -1,0 +1,86 @@
+{
+ "title": "Short leg, warm room",
+ "format": "5.159",
+ "target": 2.5,
+ "maxDeflection": "3 mm",
+ "body": "low.front_left",
+ "inputs": [
+  "level_2.board.mass + 15 kg"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=davhfds2166136261;axis=z;parts=cie9w,8,2 fhudp,2,0 fqvky,8,0 jilz2,12,1 qusya,4,1 y5yd5,3,0;cie9w:contact=-80,80,-80,36,-36,80 0,128,0,0,12,12 0,14,0,0,14,14;jilz2:contact=-80,80,-80,80 0,128,115,128 0,14,0,14;qusya:contact=-80,80,-80,80 0,128,100,115 0,14,0,14;cie9w:material=TPU 95A;qusya:material=Melamine board;jilz2:material=PETG;level_2.board.mass + 15 kg @ level_2.board.mass:g1:1917 @ level_2.board.mass+15000=16917;qusya:layout=720000,195,106.1,400,-256.2,160,128,14;making=1tbjeze;weighed=96qz1g,1o5yncp;#=w67q8e",
+  "touches": "0=1;0:cie9w=1;1=1;1:cie9w=1;2=0;3=0;4=1;4:qusya=1;5=1;5:qusya=1",
+  "strength": "formed=",
+  "answer": "source=davhfds2166136261;axis=z;solid=2610350301;strength=891629504;up=[0,1,0];asked=2714119237;seconds=87",
+  "edges": "tkwvmt=x 36~60 36~66 near min:36 min0:63|pocket flat [0.71,0,0.71] from [63,0,0] to [66,15,3] 0t7z-lpm3-141-@doi4;1xpojrq=x -60~-36 -66~-36 near max:-36 max0:-63|pocket_left flat [-0.71,0,-0.71] from [-66,0,11] to [-63,15,14] 0t7z-lpm3-141-@bsfy;qnmuf4=y 100~115 0~119.1 middle min0:114.5 min1:100|hook flat [0,1,0] from [71.1,114.5,0] to [76,114.5,14] 0t7z-s0yb-41-vi3q-@jf28|leg flat [0,1,0] from [-62.71,100,0] to [62.71,100,14] 0t7z-5d2p-89-a0zu-7f7p-@zizm;1lz1f5=y 100~115 0~119.1 middle min0:114.5 min1:100|hook flat [0,1,0] from [71.1,114.5,0] to [76,114.5,14] 0t7z-s0yb-41-vi3q-@jf28|leg flat [0,1,0] from [-62.71,100,0] to [62.71,100,14] 0t7z-5d2p-89-a0zu-7f7p-@zizm;18jq4y3=x 45~45 -62.71~62.71 median min0:48.71 max1:-48.71,y 100~100 100~100 near min:100 min:100,z 7~7 0~14 middle min:0 max:14|hook flat [-0.71,0,-0.71] from [48.71,100,0] to [62.71,114.5,14] 0t7z-lpm3-141-@bvq8|hook_left flat [0.71,0,-0.71] from [-62.71,100,0] to [-48.71,114.5,14] 0t7z-lpm3-141-@3fm9;1nwnvto=x -45~-45 -62.71~62.71 median max0:-48.71 min1:48.71,y 100~100 100~100 near min:100 min:100,z 7~7 0~14 middle min:0 max:14|hook_left flat [0.71,0,-0.71] from [-62.71,100,0] to [-48.71,114.5,14] 0t7z-lpm3-141-@3fm9|hook flat [-0.71,0,-0.71] from [48.71,100,0] to [62.71,114.5,14] 0t7z-lpm3-141-@bvq8"
+ },
+ "partBox": [
+  [-80,0,0],
+  [80,128,14]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "loadDuration": "315576000 s",
+ "temperature": "35 °C",
+ "clamps": [
+  {
+   "name": "Right foot",
+   "faces": [
+    "leg flat [0,-1,0] from [36,0,0] to [66,0,14] 0t7z-6zf6-92-5tas-xboa-@rdi2"
+   ],
+   "between": {
+    "x": ["36 mm","60 mm"]
+   }
+  },
+  {
+   "name": "Left foot",
+   "faces": [
+    "leg flat [0,-1,0] from [-66,0,0] to [-36,0,14] 0t7z-gzvq-92-k8el-sd23-@hxx3"
+   ],
+   "between": {
+    "x": ["-60 mm","-36 mm"]
+   }
+  },
+  {
+   "name": "Held by the board, inside",
+   "faces": [
+    "tongue_left flat [0,0,-1] from [-80,0,0] to [80,119.1,0] 0t7z-rmna-29-htse-pizl-@7o61"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["100 mm","115 mm"]
+   }
+  },
+  {
+   "name": "Held by the board, outside",
+   "faces": [
+    "tongue_left flat [0,0,1] from [-80,0,14] to [80,119.1,14] 0t7z-rmna-31-65kp-ys1c-@4jxk"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["100 mm","115 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Shelves above, right",
+   "faces": [
+    "leg flat [0,1,0] from [-62.71,100,0] to [62.71,100,14] 0t7z-5d2p-89-a0zu-7f7p-@zizm"
+   ],
+   "spot": ["45 mm","100 mm","7 mm"],
+   "force": [0,"-137.5 N",0],
+   "supports": false
+  },
+  {
+   "name": "Shelves above, left",
+   "faces": [
+    "leg flat [0,1,0] from [-62.71,100,0] to [62.71,100,14] 0t7z-5d2p-89-a0zu-7f7p-@zizm"
+   ],
+   "spot": ["-45 mm","100 mm","7 mm"],
+   "force": [0,"-137.5 N",0],
+   "supports": false
+  }
+ ]
+}

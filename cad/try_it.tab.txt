@@ -1,0 +1,318 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": {
+  "like": "living_room",
+  "wall": "width / 2 + 31 mm"
+ },
+ "let": {
+  "width": "main.width",
+  "s1": "low.board.zmax",
+  "s2": "level_2.board.zmax",
+  "s3": "level_3.board.zmax",
+  "top": "level_4.board.zmax"
+ },
+ "design": {
+  "fixed": true
+ },
+ "props": {
+  "books_a": {
+   "mass": "4.5 kg",
+   "material": "paper",
+   "at": [
+    "-130 mm",
+    "10 mm",
+    "s2 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "32 mm",
+      "120 mm",
+      "170 mm"
+     ],
+     "at": [
+      "-64 mm",
+      0,
+      "85 mm"
+     ],
+     "color": "#b5493c",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "26 mm",
+      "125 mm",
+      "160 mm"
+     ],
+     "at": [
+      "-35 mm",
+      0,
+      "80 mm"
+     ],
+     "color": "#e3c27a",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "36 mm",
+      "118 mm",
+      "172 mm"
+     ],
+     "at": [
+      "-4 mm",
+      0,
+      "86 mm"
+     ],
+     "color": "#3f6b5c",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "24 mm",
+      "122 mm",
+      "150 mm"
+     ],
+     "at": [
+      "26 mm",
+      0,
+      "75 mm"
+     ],
+     "color": "#d8d3c8",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "30 mm",
+      "120 mm",
+      "166 mm"
+     ],
+     "at": [
+      "53 mm",
+      0,
+      "83 mm"
+     ],
+     "color": "#34506e",
+     "round": "2 mm"
+    }
+   ]
+  },
+  "box_a": {
+   "mass": "6 kg",
+   "material": "cardboard",
+   "at": [
+    "-90 mm",
+    0,
+    "s1 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "240 mm",
+      "200 mm",
+      "140 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "70 mm"
+     ],
+     "color": "#b89468",
+     "round": "3 mm"
+    }
+   ]
+  },
+  "box_b": {
+   "mass": "3 kg",
+   "material": "cardboard",
+   "at": [
+    "120 mm",
+    0,
+    "s1 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "130 mm",
+      "180 mm",
+      "110 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "55 mm"
+     ],
+     "color": "#8fa3a0",
+     "round": "3 mm"
+    }
+   ]
+  },
+  "jar": {
+   "model": "jar",
+   "at": [
+    "70 mm",
+    "10 mm",
+    "s2 + 0.5 mm"
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "150 mm",
+    "-20 mm",
+    "s3 + 0.5 mm"
+   ]
+  },
+  "headphones": {
+   "model": "headphones",
+   "at": [
+    "-60 mm",
+    "10 mm",
+    "s3 + 0.5 mm"
+   ]
+  },
+  "plant": {
+   "model": "plant",
+   "at": [
+    "-60 mm",
+    "20 mm",
+    "top + 0.5 mm"
+   ]
+  }
+ },
+ "ropes": [
+  {
+   "path": [
+    [
+     "level_4.back_left",
+     "-69 mm",
+     "200.5 mm",
+     "7 mm"
+    ],
+    [
+     "left_wall",
+     0,
+     0,
+     "4 mm"
+    ]
+   ],
+   "color": "#f4f4f4",
+   "d": "3 mm"
+  },
+  {
+   "path": [
+    [
+     "level_4.back_right",
+     "69 mm",
+     "200.5 mm",
+     "7 mm"
+    ],
+    [
+     "right_wall",
+     0,
+     0,
+     "4 mm"
+    ]
+   ],
+   "color": "#f4f4f4",
+   "d": "3 mm"
+  }
+ ],
+ "camera": {
+  "from": [
+   "-28 deg",
+   "9 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "360 mm"
+  ],
+  "span": "1750 mm"
+ },
+ "scenes": [
+  {
+   "title": "Lean on it",
+   "duration": "5 s",
+   "expect": [
+    "books_a on design",
+    "plant on level_4.board",
+    "design stays upright"
+   ],
+   "inputs": [
+    "280 mm <= main.width <= 620 mm",
+    "560 mm <= main.length <= 900 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1.2 s",
+     "push": [
+      "design",
+      "250 mm",
+      "-main.width / 2 + 20 mm",
+      "top"
+     ],
+     "force": [
+      0,
+      0,
+      "-150 N"
+     ],
+     "button": "Lean on the shelf"
+    },
+    {
+     "t": "2.6 s",
+     "for": "1 s",
+     "push": [
+      "design",
+      "300 mm",
+      0,
+      "top - 7 mm"
+     ],
+     "force": [
+      "-50 N",
+      0,
+      0
+     ],
+     "button": "Push it sideways"
+    }
+   ]
+  },
+  {
+   "title": "Without wall tie",
+   "duration": "4 s",
+   "design": {
+    "fixed": false
+   },
+   "ropes": [],
+   "expect": [
+    "design tips"
+   ],
+   "inputs": [
+    "280 mm <= main.width <= 620 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "2 s",
+     "push": [
+      "design",
+      0,
+      "-main.width / 2",
+      "top - 7 mm"
+     ],
+     "force": [
+      0,
+      "-100 N",
+      0
+     ],
+     "reach": "400 mm",
+     "button": "Pull the top"
+    }
+   ]
+  }
+ ]
+}
