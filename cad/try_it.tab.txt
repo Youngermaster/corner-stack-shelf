@@ -1,0 +1,914 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": {
+  "like": "living_room",
+  "wall": "main.width / 2 + 1 mm"
+ },
+ "let": {
+  "s1": "low_board.zmax",
+  "s2": "second_board.zmax",
+  "s3": "third_board.zmax",
+  "top": "top_board.zmax"
+ },
+ "design": {
+  "fixed": true
+ },
+ "props": {
+  "spool_a": {
+   "mass": "1.2 kg",
+   "material": "plastic",
+   "at": [
+    "-150 mm",
+    "-20 mm",
+    "s1 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "200 mm",
+      "4 mm"
+     ],
+     "at": [
+      "-31 mm",
+      0,
+      "100 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#2a2c30"
+    },
+    {
+     "cylinder": [
+      "180 mm",
+      "56 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "100 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#d9713a"
+    },
+    {
+     "cylinder": [
+      "200 mm",
+      "4 mm"
+     ],
+     "at": [
+      "31 mm",
+      0,
+      "100 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#2a2c30"
+    }
+   ]
+  },
+  "spool_b": {
+   "mass": "1.2 kg",
+   "material": "plastic",
+   "at": [
+    "-75 mm",
+    "-20 mm",
+    "s1 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "200 mm",
+      "4 mm"
+     ],
+     "at": [
+      "-31 mm",
+      0,
+      "100 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#2a2c30"
+    },
+    {
+     "cylinder": [
+      "180 mm",
+      "56 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "100 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#3a7ca5"
+    },
+    {
+     "cylinder": [
+      "200 mm",
+      "4 mm"
+     ],
+     "at": [
+      "31 mm",
+      0,
+      "100 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#2a2c30"
+    }
+   ]
+  },
+  "tools": {
+   "mass": "3 kg",
+   "material": "plastic",
+   "at": [
+    "110 mm",
+    0,
+    "s1 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "210 mm",
+      "190 mm",
+      "120 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "60 mm"
+     ],
+     "round": "8 mm",
+     "color": "#5a6b73"
+    },
+    {
+     "box": [
+      "90 mm",
+      "18 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "127 mm"
+     ],
+     "round": "5 mm",
+     "color": "#2a2c30"
+    }
+   ]
+  },
+  "books": {
+   "mass": "4 kg",
+   "material": "paper",
+   "at": [
+    "-130 mm",
+    0,
+    "s2 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "32 mm",
+      "140 mm",
+      "205 mm"
+     ],
+     "at": [
+      "-64 mm",
+      0,
+      "102.5 mm"
+     ],
+     "color": "#b5493c",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "26 mm",
+      "145 mm",
+      "190 mm"
+     ],
+     "at": [
+      "-35 mm",
+      0,
+      "95 mm"
+     ],
+     "color": "#e3c27a",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "36 mm",
+      "138 mm",
+      "208 mm"
+     ],
+     "at": [
+      "-4 mm",
+      0,
+      "104 mm"
+     ],
+     "color": "#3f6b5c",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "24 mm",
+      "142 mm",
+      "180 mm"
+     ],
+     "at": [
+      "26 mm",
+      0,
+      "90 mm"
+     ],
+     "color": "#d8d3c8",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "30 mm",
+      "140 mm",
+      "200 mm"
+     ],
+     "at": [
+      "53 mm",
+      0,
+      "100 mm"
+     ],
+     "color": "#34506e",
+     "round": "2 mm"
+    }
+   ]
+  },
+  "robot": {
+   "mass": "1.5 kg",
+   "material": "PLA",
+   "at": [
+    "90 mm",
+    "-10 mm",
+    "s2 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "120 mm",
+      "70 mm",
+      "38 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "98 mm"
+     ],
+     "round": "8 mm",
+     "color": "#e9e6df"
+    },
+    {
+     "box": [
+      "34 mm",
+      "46 mm",
+      "34 mm"
+     ],
+     "at": [
+      "74 mm",
+      0,
+      "112 mm"
+     ],
+     "round": "8 mm",
+     "color": "#2f3237"
+    },
+    {
+     "box": [
+      "14 mm",
+      "14 mm",
+      "82 mm"
+     ],
+     "at": [
+      "-46 mm",
+      "-34 mm",
+      "41 mm"
+     ],
+     "round": "5 mm",
+     "color": "#d9713a"
+    },
+    {
+     "box": [
+      "14 mm",
+      "14 mm",
+      "82 mm"
+     ],
+     "at": [
+      "46 mm",
+      "-34 mm",
+      "41 mm"
+     ],
+     "round": "5 mm",
+     "color": "#d9713a"
+    },
+    {
+     "box": [
+      "14 mm",
+      "14 mm",
+      "82 mm"
+     ],
+     "at": [
+      "-46 mm",
+      "34 mm",
+      "41 mm"
+     ],
+     "round": "5 mm",
+     "color": "#d9713a"
+    },
+    {
+     "box": [
+      "14 mm",
+      "14 mm",
+      "82 mm"
+     ],
+     "at": [
+      "46 mm",
+      "34 mm",
+      "41 mm"
+     ],
+     "round": "5 mm",
+     "color": "#d9713a"
+    }
+   ]
+  },
+  "plant": {
+   "model": "plant",
+   "at": [
+    "150 mm",
+    "20 mm",
+    "top + 0.5 mm"
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "-150 mm",
+    "-20 mm",
+    "top + 0.5 mm"
+   ]
+  },
+  "fig0": {
+   "mass": "40 g",
+   "material": "PLA",
+   "at": [
+    "-190 mm",
+    "-30 mm",
+    "s3 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "32 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "color": "#22252a"
+    },
+    {
+     "box": [
+      "18 mm",
+      "12 mm",
+      "22 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "26 mm"
+     ],
+     "round": "4 mm",
+     "color": "#8a3b2f"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#8a3b2f"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#8a3b2f"
+    },
+    {
+     "ball": "13 mm",
+     "at": [
+      0,
+      0,
+      "43 mm"
+     ],
+     "color": "#d8c3a5"
+    }
+   ]
+  },
+  "fig1": {
+   "mass": "40 g",
+   "material": "PLA",
+   "at": [
+    "-120 mm",
+    "-60 mm",
+    "s3 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "32 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "color": "#22252a"
+    },
+    {
+     "box": [
+      "18 mm",
+      "12 mm",
+      "22 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "26 mm"
+     ],
+     "round": "4 mm",
+     "color": "#36506b"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#36506b"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#36506b"
+    },
+    {
+     "ball": "13 mm",
+     "at": [
+      0,
+      0,
+      "43 mm"
+     ],
+     "color": "#d8c3a5"
+    }
+   ]
+  },
+  "fig2": {
+   "mass": "40 g",
+   "material": "PLA",
+   "at": [
+    "-50 mm",
+    "-30 mm",
+    "s3 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "32 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "color": "#22252a"
+    },
+    {
+     "box": [
+      "18 mm",
+      "12 mm",
+      "22 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "26 mm"
+     ],
+     "round": "4 mm",
+     "color": "#6b6f3a"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#6b6f3a"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#6b6f3a"
+    },
+    {
+     "ball": "13 mm",
+     "at": [
+      0,
+      0,
+      "43 mm"
+     ],
+     "color": "#d8c3a5"
+    }
+   ]
+  },
+  "fig3": {
+   "mass": "40 g",
+   "material": "PLA",
+   "at": [
+    "20 mm",
+    "-60 mm",
+    "s3 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "32 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "color": "#22252a"
+    },
+    {
+     "box": [
+      "18 mm",
+      "12 mm",
+      "22 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "26 mm"
+     ],
+     "round": "4 mm",
+     "color": "#7a7f86"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#7a7f86"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#7a7f86"
+    },
+    {
+     "ball": "13 mm",
+     "at": [
+      0,
+      0,
+      "43 mm"
+     ],
+     "color": "#d8c3a5"
+    }
+   ]
+  },
+  "fig4": {
+   "mass": "40 g",
+   "material": "PLA",
+   "at": [
+    "90 mm",
+    "-30 mm",
+    "s3 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "32 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "color": "#22252a"
+    },
+    {
+     "box": [
+      "18 mm",
+      "12 mm",
+      "22 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "26 mm"
+     ],
+     "round": "4 mm",
+     "color": "#9a6a2f"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#9a6a2f"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#9a6a2f"
+    },
+    {
+     "ball": "13 mm",
+     "at": [
+      0,
+      0,
+      "43 mm"
+     ],
+     "color": "#d8c3a5"
+    }
+   ]
+  },
+  "fig5": {
+   "mass": "40 g",
+   "material": "PLA",
+   "at": [
+    "160 mm",
+    "-60 mm",
+    "s3 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "32 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "color": "#22252a"
+    },
+    {
+     "box": [
+      "18 mm",
+      "12 mm",
+      "22 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "26 mm"
+     ],
+     "round": "4 mm",
+     "color": "#4c3f63"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "-5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#4c3f63"
+    },
+    {
+     "box": [
+      "6 mm",
+      "7 mm",
+      "14 mm"
+     ],
+     "at": [
+      "5 mm",
+      0,
+      "10 mm"
+     ],
+     "round": "2 mm",
+     "color": "#4c3f63"
+    },
+    {
+     "ball": "13 mm",
+     "at": [
+      0,
+      0,
+      "43 mm"
+     ],
+     "color": "#d8c3a5"
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-28 deg",
+   "9 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "390 mm"
+  ],
+  "span": "1650 mm"
+ },
+ "scenes": [
+  {
+   "title": "Lean on it",
+   "duration": "5 s",
+   "expect": [
+    "books on design",
+    "robot on design",
+    "design stays upright"
+   ],
+   "inputs": [
+    "280 mm <= main.width <= 420 mm",
+    "500 mm <= main.length <= 800 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1.2 s",
+     "push": [
+      "design",
+      "200 mm",
+      "-main.width / 2 + 25 mm",
+      "top"
+     ],
+     "force": [
+      0,
+      0,
+      "-150 N"
+     ],
+     "button": "Lean on the shelf"
+    },
+    {
+     "t": "2.6 s",
+     "for": "1 s",
+     "push": [
+      "design",
+      "main.length / 2",
+      0,
+      "top - 7 mm"
+     ],
+     "force": [
+      "-50 N",
+      0,
+      0
+     ],
+     "button": "Push it sideways"
+    }
+   ]
+  },
+  {
+   "title": "Without wall screws",
+   "duration": "4 s",
+   "design": {
+    "fixed": false
+   },
+   "expect": [
+    "design tips"
+   ],
+   "inputs": [
+    "280 mm <= main.width <= 420 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "2 s",
+     "push": [
+      "design",
+      0,
+      "-main.width / 2",
+      "top - 7 mm"
+     ],
+     "force": [
+      0,
+      "-120 N",
+      0
+     ],
+     "reach": "400 mm",
+     "button": "Pull the top"
+    }
+   ]
+  }
+ ]
+}

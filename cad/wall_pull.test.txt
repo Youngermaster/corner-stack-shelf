@@ -1,0 +1,48 @@
+{
+ "title": "Wall screw pulled",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "top_back_right",
+ "inputs": [
+  "top_back_right.height"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dptb1pw2166136261;axis=z;parts=0y2o0,1,0 jilz2,8,0 qusya,3,1 y5yd5,6,0 yuj32,1,1;qusya:contact=0,66,0,66 -2,66,-2,66 0,120,0,0;yuj32:contact=0,66,0,66 -2,66,-2,66 0,120,120,120;yuj32:material=Melamine board;qusya:material=Melamine board;top_back_right.height @ top_back_right.height:mm1:120 @ top_back_right.height=120;#=1ym41ze",
+  "touches": "0=1;0:yuj32=1;1=1;1:qusya=1;2=0",
+  "strength": "formed=",
+  "answer": "source=dptb1pw2166136261;axis=z;solid=1506456534;strength=1861569475;up=[0,0,1];asked=1202802360;seconds=17"
+ },
+ "partBox": [
+  [0,-2,0],
+  [66,66,120]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Screwed to the board above",
+   "faces": [
+    "wing_y flat [0,0,1] from [0,0,120] to [66,66,120] 0t7z-lpm3-46-@z1vm"
+   ]
+  },
+  {
+   "name": "Foot on the board",
+   "faces": [
+    "wing_y flat [0,0,-1] from [0,0,0] to [66,66,0] 0t7z-lpm3-46-@79g6"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Washer of the wall screw",
+   "faces": [
+    "wall_boss flat [0,1,0] from [9,10,79] to [25,10,95] 0t7z-lpm3-70-@eq5s"
+   ],
+   "force": [0,"-222 N",0],
+   "supports": false
+  }
+ ]
+}

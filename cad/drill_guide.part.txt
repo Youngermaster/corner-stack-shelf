@@ -1,0 +1,20 @@
+partdown 3
+part "Drill guide" {
+  material "PETG"
+  color "#d9713a"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PLA"
+  param bit = 4 mm in 3..6 mm "Drill bit"
+  let t = 6 mm
+
+  // Push it onto a board's corner, with both fences tight against the edges, and drill through the three holes.
+  sketch plate_plan on xy { outline = polygon([[0 - t, 0 - t], [64 mm, 0 - t], [64 mm, 18 mm], [28 mm, 28 mm], [18 mm, 64 mm], [0 - t, 64 mm]], corner: [3 mm, 4 mm, 6 mm, 8 mm, 6 mm, 4 mm]) }
+  plate = extrude(plate_plan, 10 mm)
+  sketch fence_plan on xy { outline = polygon([[0 - t, 0 - t], [64 mm, 0 - t], [64 mm, 0], [0, 0], [0, 64 mm], [0 - t, 64 mm]], corner: [3 mm, 4 mm, 0.5 mm, 0.5 mm, 0.5 mm, 4 mm]) }
+  fences = extrude(fence_plan, 21 mm)
+  holes = hole(plate.top, at: [[11 mm, 11 mm], [42 mm, 11 mm], [11 mm, 42 mm]], d: bit + 0.3 mm)
+  // A relief, so that dust or a sharp corner doesn't hold it off the board.
+  sketch relief_plan on plate.top { outline = circle(d: 5 mm, center: [0, 0]) }
+  relief = cut(relief_plan, depth: 2 mm)
+  frame print_bed = place(plate.bottom, at: [30 mm, 0])
+}

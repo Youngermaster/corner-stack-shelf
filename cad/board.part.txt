@@ -1,0 +1,21 @@
+partdown 3
+part "Board" {
+  material "Melamine board" (density: 710 kg/m3, modulus: 2500 MPa, yield: 8 MPa)
+  color "#c99a62"
+  made by saw then drill
+  param length = 600 mm in 300..800 mm "Length"
+  param width = 300 mm in 250..400 mm "Depth"
+  param thick = 15 mm in 15..19 mm "Thickness"
+  sketch plan on xy { outline = rect(length, width) }
+  board = extrude(plan, thick)
+
+  // Three holes in each corner, for the screws that go up into the legs above. The top board has none.
+  let a = length / 2 - 11 mm
+  let b = width / 2 - 11 mm
+  let c = length / 2 - 42 mm
+  let d = width / 2 - 42 mm
+  let corners = mirrored([[a, b], [c, b], [a, d]], across: both)
+  sketch hole_plan on xy { holes = repeat(circle(d: 4 mm), at: corners) }
+  screws = cut(hole_plan)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

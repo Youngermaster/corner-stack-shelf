@@ -1,0 +1,80 @@
+partdown 3
+assembly "Flush corner shelf" {
+  param length = 600 mm in 300..800 mm "Board length"
+  param width = 300 mm in 250..400 mm "Board depth"
+  param thick = 15 mm in 15..19 mm "Board thickness"
+  let x = length / 2 - 2 mm
+  let y = width / 2 - 2 mm
+
+  // Level 1: four legs, then the board on top of them.
+  let z1 = 0 mm
+  use low_front_left = part("leg_short.part")
+  frame low_front_left_at = place(origin: [-1 * x, -1 * y, z1], z: [0, 0, 1], x: [1, 0, 0])
+  joint low_front_left_fix = fixed(low_front_left_at, low_front_left.stand, same_way: true)
+  use low_front_right = part("leg_short.part")
+  frame low_front_right_at = place(origin: [1 * x, -1 * y, z1], z: [0, 0, 1], x: [0, 1, 0])
+  joint low_front_right_fix = fixed(low_front_right_at, low_front_right.stand, same_way: true)
+  use low_back_right = part("leg_short.part")
+  frame low_back_right_at = place(origin: [1 * x, 1 * y, z1], z: [0, 0, 1], x: [-1, 0, 0])
+  joint low_back_right_fix = fixed(low_back_right_at, low_back_right.stand, same_way: true)
+  use low_back_left = part("leg_short.part")
+  frame low_back_left_at = place(origin: [-1 * x, 1 * y, z1], z: [0, 0, 1], x: [0, -1, 0])
+  joint low_back_left_fix = fixed(low_back_left_at, low_back_left.stand, same_way: true)
+  use low_board = part("board.part", length: length, width: width, thick: thick)
+  frame low_board_at = place(origin: [0, 0, z1 + 120 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint low_board_fix = fixed(low_board_at, low_board.under, same_way: true)
+
+  // Level 2: four legs, then the board on top of them.
+  let z2 = z1 + 120 mm + thick
+  use second_front_left = part("leg_tall.part")
+  frame second_front_left_at = place(origin: [-1 * x, -1 * y, z2], z: [0, 0, 1], x: [1, 0, 0])
+  joint second_front_left_fix = fixed(second_front_left_at, second_front_left.stand, same_way: true)
+  use second_front_right = part("leg_tall.part")
+  frame second_front_right_at = place(origin: [1 * x, -1 * y, z2], z: [0, 0, 1], x: [0, 1, 0])
+  joint second_front_right_fix = fixed(second_front_right_at, second_front_right.stand, same_way: true)
+  use second_back_right = part("leg_tall.part")
+  frame second_back_right_at = place(origin: [1 * x, 1 * y, z2], z: [0, 0, 1], x: [-1, 0, 0])
+  joint second_back_right_fix = fixed(second_back_right_at, second_back_right.stand, same_way: true)
+  use second_back_left = part("leg_tall.part")
+  frame second_back_left_at = place(origin: [-1 * x, 1 * y, z2], z: [0, 0, 1], x: [0, -1, 0])
+  joint second_back_left_fix = fixed(second_back_left_at, second_back_left.stand, same_way: true)
+  use second_board = part("board.part", length: length, width: width, thick: thick)
+  frame second_board_at = place(origin: [0, 0, z2 + 220 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint second_board_fix = fixed(second_board_at, second_board.under, same_way: true)
+
+  // Level 3: four legs, then the board on top of them.
+  let z3 = z2 + 220 mm + thick
+  use third_front_left = part("leg_tall.part")
+  frame third_front_left_at = place(origin: [-1 * x, -1 * y, z3], z: [0, 0, 1], x: [1, 0, 0])
+  joint third_front_left_fix = fixed(third_front_left_at, third_front_left.stand, same_way: true)
+  use third_front_right = part("leg_tall.part")
+  frame third_front_right_at = place(origin: [1 * x, -1 * y, z3], z: [0, 0, 1], x: [0, 1, 0])
+  joint third_front_right_fix = fixed(third_front_right_at, third_front_right.stand, same_way: true)
+  use third_back_right = part("leg_tall.part")
+  frame third_back_right_at = place(origin: [1 * x, 1 * y, z3], z: [0, 0, 1], x: [-1, 0, 0])
+  joint third_back_right_fix = fixed(third_back_right_at, third_back_right.stand, same_way: true)
+  use third_back_left = part("leg_tall.part")
+  frame third_back_left_at = place(origin: [-1 * x, 1 * y, z3], z: [0, 0, 1], x: [0, -1, 0])
+  joint third_back_left_fix = fixed(third_back_left_at, third_back_left.stand, same_way: true)
+  use third_board = part("board.part", length: length, width: width, thick: thick)
+  frame third_board_at = place(origin: [0, 0, z3 + 220 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint third_board_fix = fixed(third_board_at, third_board.under, same_way: true)
+
+  // Level 4: four legs, then the board on top of them.
+  let z4 = z3 + 220 mm + thick
+  use top_front_left = part("leg_short.part")
+  frame top_front_left_at = place(origin: [-1 * x, -1 * y, z4], z: [0, 0, 1], x: [1, 0, 0])
+  joint top_front_left_fix = fixed(top_front_left_at, top_front_left.stand, same_way: true)
+  use top_front_right = part("leg_short.part")
+  frame top_front_right_at = place(origin: [1 * x, -1 * y, z4], z: [0, 0, 1], x: [0, 1, 0])
+  joint top_front_right_fix = fixed(top_front_right_at, top_front_right.stand, same_way: true)
+  use top_back_right = part("leg_short_wall_right.part")
+  frame top_back_right_at = place(origin: [1 * x, 1 * y, z4], z: [0, 0, 1], x: [-1, 0, 0])
+  joint top_back_right_fix = fixed(top_back_right_at, top_back_right.stand, same_way: true)
+  use top_back_left = part("leg_short_wall_left.part")
+  frame top_back_left_at = place(origin: [-1 * x, 1 * y, z4], z: [0, 0, 1], x: [0, -1, 0])
+  joint top_back_left_fix = fixed(top_back_left_at, top_back_left.stand, same_way: true)
+  use top_board = part("board_top.part", length: length, width: width, thick: thick)
+  frame top_board_at = place(origin: [0, 0, z4 + 120 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint top_board_fix = fixed(top_board_at, top_board.under, same_way: true)
+}

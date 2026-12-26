@@ -1,0 +1,12 @@
+partdown 3
+part "Wall spacer" {
+  material "PETG"
+  color "#2f3237"
+  made by print(walls: 4, infill: 50)
+  or made by print(walls: 4, infill: 50), material "PLA"
+  param length = 12 mm in 2..30 mm "Gap behind the rack"
+  // It fills the gap that a skirting board leaves behind the rack. Print it as long as the skirting is thick.
+  sketch plan on xy { outline = circle(d: 16 mm) - circle(d: 5.2 mm) }
+  tube = extrude(plan, length)
+  frame print_bed = place(tube.bottom, at: [0, 0])
+}

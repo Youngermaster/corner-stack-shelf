@@ -1,0 +1,65 @@
+partdown 3
+part "Short rear leg, left, 120 mm" {
+  material "PETG"
+  color "#2f3237"
+  made by print(walls: 5, infill: 60)
+  or made by print(walls: 5, infill: 60), material "PLA"
+  param height = 120 mm in 100..150 mm "Space between the boards"
+  param wall = 4.2 mm in 3.8..6 mm "Wall thickness"
+  let reach = 66 mm
+  let lip = 18 mm
+
+  // Each wing follows a curve from a topology optimization: wide at the ends, slim in the middle.
+  // why: the last 40 mm at each end reach further than the optimum, to carry the lip for the screws.
+  sketch wing_x_plan on xz { outline = path([0, 0], line([reach, 0]), line([reach, 6 mm]), spline([[56 mm, 13 mm], [47 mm, 23 mm], [39.5 mm, 36 mm], [32 mm, height / 2], [39.5 mm, height - 36 mm], [47 mm, height - 23 mm], [56 mm, height - 13 mm], [66 mm, height - 6 mm]]), line([reach, height]), line([0, height])) }
+  wing_x = extrude(wing_x_plan, wall, down: true)
+  sketch wing_y_plan on yz { outline = path([0, 0], line([reach, 0]), line([reach, 6 mm]), spline([[56 mm, 13 mm], [47 mm, 23 mm], [39.5 mm, 36 mm], [32 mm, height / 2], [39.5 mm, height - 36 mm], [47 mm, height - 23 mm], [56 mm, height - 13 mm], [66 mm, height - 6 mm]]), line([reach, height]), line([0, height])) }
+  wing_y = extrude(wing_y_plan, wall)
+
+  // The foot lip stands on the board below. Three screws come up into it, from under that board.
+  sketch foot_plan on xy { outline = polygon([[0, 0], [reach, 0], [reach, lip], [lip, lip], [lip, reach], [0, reach]], corner: [0.4 mm, 0.4 mm, 6 mm, 7 mm, 6 mm, 0.4 mm]) }
+  foot = extrude(foot_plan, 6 mm)
+  sketch boss_plan on xy { outline = circle(d: 11 mm, center: [40 mm, 9 mm]) + circle(d: 11 mm, center: [9 mm, 40 mm]) + rect(16 mm, 16 mm, center: [8 mm, 8 mm], corner: 3 mm) }
+  bosses = extrude(boss_plan, 12.5 mm)
+
+  // The top lip carries the board above. It grows out of the wings at less than 45 degrees, so it prints without supports.
+  sketch lip_low on xy(height - 29 mm) { outline = polygon([[0, 0], [30 mm, 0], [30 mm, wall - 0.6 mm], [wall - 0.6 mm, wall - 0.6 mm], [wall - 0.6 mm, 30 mm], [0, 30 mm]], corner: [0.4 mm, 0.4 mm, 1 mm, 1 mm, 1 mm, 0.4 mm]) }
+  sketch lip_high on xy(height - 6 mm) { outline = polygon([[0, 0], [reach, 0], [reach, lip], [lip, lip], [lip, reach], [0, reach]], corner: [0.4 mm, 0.4 mm, 6 mm, 7 mm, 6 mm, 0.4 mm]) }
+  gusset = loft([lip_low, lip_high])
+  top_lip = extrude(lip_high, 6 mm)
+
+  // A round inside corner, for strength.
+  sketch core_plan on xy { outline = path([0, 0], line([13 mm, 0]), line([13 mm, wall]), arc([wall, 13 mm], center: [13 mm, 13 mm], way: cw), line([0, 13 mm])) }
+  core = extrude(core_plan, height)
+  outer_corner = fillet(edges(near: [0, 0, height / 2]), 4 mm)
+
+  // Screws from the board below: 3.5 x 25 mm.
+  foot_screws = hole(foot.bottom, at: [[9 mm, -9 mm], [40 mm, -9 mm], [9 mm, -40 mm]], d: 2.8 mm, depth: 11 mm)
+
+  // Screws into the board above: 3.5 x 25 mm. They lean 12 degrees, so that a drill clears the foot lip.
+  let lean = 12 deg
+  let seat = 12 mm
+  frame under_x = place(origin: [54 mm, 9 mm + seat * tan(lean), height - seat], z: [0, sin(lean), 0 - cos(lean)], x: [1, 0, 0])
+  frame under_y = place(origin: [9 mm + seat * tan(lean), 54 mm, height - seat], z: [sin(lean), 0, 0 - cos(lean)], x: [0, 1, 0])
+  top_screw_x = hole(under_x, at: [0, 0], d: 4 mm, countersink_d: 8.4 mm)
+  top_screw_y = hole(under_y, at: [0, 0], d: 4 mm, countersink_d: 8.4 mm)
+  frame below_x = place(origin: [54 mm, 9 mm + seat * tan(lean), height - seat], z: [0, 0 - sin(lean), cos(lean)], x: [1, 0, 0])
+  frame below_y = place(origin: [9 mm + seat * tan(lean), 54 mm, height - seat], z: [0 - sin(lean), 0, cos(lean)], x: [0, 1, 0])
+  sketch path_x_plan on below_x { outline = circle(d: 8.6 mm) }
+  path_x = cut(path_x_plan, depth: 22 mm)
+  sketch path_y_plan on below_y { outline = circle(d: 8.6 mm) }
+  path_y = cut(path_y_plan, depth: 22 mm)
+
+
+  // The wall screw goes through here. Outside, the pad reaches as far as the board's edge, so it rests on the wall.
+  // why: without the pad and the thick boss, tightening the screw could crack the thin wall.
+  sketch pad_plan on yz { outline = circle(d: 18 mm, center: [17 mm, height - 33 mm]) }
+  pad = extrude(pad_plan, 2 mm, down: true)
+  sketch boss_wide on place(origin: [1 mm, 17 mm, height - 33 mm], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(d: 34 mm) }
+  sketch boss_narrow on place(origin: [10 mm, 17 mm, height - 33 mm], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(d: 16 mm) }
+  wall_boss = loft([boss_wide, boss_narrow])
+  frame wall_axis = place(origin: [10 mm, 17 mm, height - 33 mm], z: [1, 0, 0], x: [0, 1, 0])
+  wall_screw = hole(wall_axis, at: [0, 0], d: 5.2 mm)
+  frame print_bed = place(foot.bottom, at: [0, 0])
+  frame stand = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
