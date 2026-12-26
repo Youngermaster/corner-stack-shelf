@@ -1,152 +1,142 @@
-# Corner Stack: a shelf rack from plain boards and printed legs
+# Corner Stack: a shelf from plain boards and printed corners
 
-Take a cut list to the wood shop, print four legs per board, and stack as many as you need. The boards
-are plain rectangles: no holes, notches or screws in the wood.
+Have the boards cut at the wood shop, print four corner legs per board, and stack as many as you need. The legs
+sit in line with the boards' edges and every screw is hidden.
 By [Youngermaster](https://github.com/Youngermaster) (Juan Manuel Young Hoyos).
 
-![A rack of four boards](renders/shelf.png)
+![The shelf with spools, books, a robot, figurines and a plant](renders/shelf.png)
 
-**Status: designed and checked on the computer. Nobody has printed or loaded it yet.** Print the fit test
-first, load it little by little, and have someone qualified check it before you rely on it.
+**Status: designed and checked on the computer. Nobody has printed or loaded it yet.** Load the first one little by
+little, and have someone qualified check it before you rely on it.
 
-## How it stacks
-
-Each leg stands **across a corner** of the board. Its two hooks hold the two edges, so the board can't
-slide, and because the four legs face four ways they brace the rack in every direction. Two tongues stick
-up past the board and plug into the next leg. The weight goes straight down through the wood.
-
-| Apart | Together, with its cable tie |
-| --- | --- |
-| ![Leg, board, leg](renders/joint_apart.png) | ![A joint](renders/joint_together.png) |
+- **Any board** from 15 mm thick, 300 to 800 mm long and 250 to 400 mm deep. The legs don't depend on its size.
+- **Two heights:** 220 mm clear for spools, books and robots, 120 mm for figurines and small things.
+- **One screw size:** 3.5 x 25 mm (6 x 1 in) drywall screws.
+- **No supports.** The 16 legs of a four-board rack fit on two plates of a 220 x 220 mm bed (Ender-3 V3 KE).
 
 ## What to ask for at the wood shop
 
-**600 x 300 x 15 mm, melamine-faced particleboard (MDP).** A 2440 x 1830 mm sheet gives 24 of these with
-almost no waste, and half a sheet gives 12. All the boards of one rack must be the same size, cut in one
-go, with square corners and edge banding on the four sides.
+**600 x 300 x 15 mm, melamine-faced particleboard (MDP), with edge banding on all four sides.** A 2440 x 1830 mm sheet gives
+24 of these with almost no waste, and half a sheet gives 12. Have all the boards of a rack cut in one go, with square corners.
 
-| Board (mm) | Per 2440 x 1830 sheet | Sag with 15 kg, new / after years |
+| Board (mm) | From a 2440 x 1830 sheet | Sag with 15 kg, new / after years |
 | --- | --- | --- |
-| **600 x 300 x 15** | 24 | 0.8 / 2.0 mm |
-| 700 x 400 x 15 | 12 | 1.1 / 2.8 mm |
-| 800 x 400 x 18 | 12 | 1.1 / 2.7 mm |
-| 800 x 300 x 15 | 18 | 2.5 / 6.1 mm, so 5 kg at most |
-
-The legs only touch the corners, so any rectangle from 300 x 250 mm up fits. There are legs for 15 mm and
-18 mm boards. The sag assumes 2500 MPa, a typical figure for this board.
+| **600 x 300 x 15** | 24 | about 1 / 2 to 5 mm |
+| 700 x 400 x 15 | 12 | about 1 / 3 to 6 mm |
+| 800 x 400 x 18 | 12 | about 1 / 3 to 6 mm |
 
 ## How many boards, and how much weight
 
-![1, 3, 8 and 15 boards](renders/heights.png)
+![1, 2, 5 and 7 boards](renders/heights.png)
 
-There are two legs: **short** (100 mm clear) and **tall** (180 mm clear). Use the short ones at the
-bottom. The limit is for everything on the lowest legs, boards included, up to 35 °C.
+The limit is for everything that stands on the lowest legs, boards included:
 
-- **PETG: 80 kg in all. PLA or PLA+: 40 kg in all.** PLA slowly gives way in a warm room.
-- **15 kg per shelf** at most, spread out.
+- **PETG: 80 kg**, in rooms up to 35 °C. This is the one to use.
+- **PLA or PLA+: 40 kg**, only in rooms that stay below 28 °C. PLA slowly gives way in the heat.
+- **15 kg per shelf** at most, spread out, with the heavy things at the bottom.
 
-| Boards | Height, tall legs above a short one | Height, all short | Filament (tall / short) | On each shelf, PETG | On each shelf, PLA+ |
-| --- | --- | --- | --- | --- | --- |
-| 2 | 0.31 m | 0.23 m | 1.0 / 0.9 kg | 15 kg | 15 kg |
-| 3 | 0.51 m | 0.35 m | 1.5 / 1.3 kg | 15 kg | 10 kg |
-| 4 | 0.70 m | 0.46 m | 2.0 / 1.7 kg | 15 kg | 7 kg |
-| 6 | 1.09 m | 0.69 m | 3.0 / 2.5 kg | 10 kg | 4 kg |
-| 8 | 1.48 m | 0.92 m | 4.0 / 3.4 kg | 7 kg | 2 kg |
-| 15 | too tall | 1.73 m | 6.3 kg | 2.5 kg | don't |
+| Boards | Legs, bottom to top | Height | Filament | Each shelf, PETG | Each shelf, PLA+ | Screws |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | short | 0.14 m | 0.35 kg | 15 kg | 15 kg | 8 |
+| 2 | tall, tall | 0.47 m | 0.9 kg | 15 kg | 15 kg | 28 |
+| 4 | short, tall, tall, short | 0.74 m | 1.6 kg | 15 kg | 7 kg | 68 |
+| 5 | short, tall, tall, tall, short | 0.98 m | 2.1 kg | 13 kg | 5 kg | 88 |
+| 7 | 4 tall, then 3 short | 1.35 m | 2.9 kg | 9 kg | 3 kg | 128 |
+
+**Eight boards is the most for one rack.** For 15, build two racks side by side.
 
 ## Print
 
-Everything lies flat as in the files and needs no supports. It fits a 220 x 220 mm bed.
-
-![The parts](renders/parts.png)
+![The legs, a rear leg and the drill guide](renders/parts.png)
 
 | Part | How many | Settings |
 | --- | --- | --- |
-| `fit_test` and one `cap` | 1 each, first | as the legs |
-| `leg_short` / `leg_tall` | 4 per board | **6 walls, 100 % infill**, 0.2 mm layers. 103 g / 124 g in PETG |
-| `cap` | 8, on the top level | 3 walls, 15 % |
-| `foot` | 8, under the bottom level | TPU 95A, 3 walls, 40 % |
-| `wall_plate` | 2 | 4 walls, 50 % |
+| `leg_tall_220mm`, `leg_short_120mm` | 4 per board | **5 walls, 60 % infill**, 0.2 mm layers. About 115 g and 85 g in PETG |
+| `rear_leg_..._left` and `_right` | 1 of each, for the top level | the same. They replace the two rear legs there |
+| `drill_guide_4mm` | 1 | 4 walls, 30 % |
+| `wall_spacer_12mm` | 2, only with a skirting board | 4 walls, 50 %. Scale its length to the skirting's thickness |
 
-The bars are only 3 to 9 mm wide, so they are nearly all wall anyway. Printing them solid adds little
-plastic, and with a sparse core the legs failed the 10-year check.
+Print the legs standing on the foot, as in the files. "Left" and "right" are as you face the shelf.
+Print one short leg first and try a screw in it.
 
-**Fit test:** the hook must sit against the board's edge with a sheet of paper's play, its shoulder must
-end just below the board's top, and the cap must drop on by hand. If not, change `fit`, `edge_gap` or
-`board` in the source.
+## Tools and hardware
 
-## Also buy
+- A cordless drill, a 4 mm bit for the boards and a 2.5 mm bit for pilot holes, and a PH2 screwdriver bit.
+- 3.5 x 25 mm drywall screws (table above). For 18 mm boards, use 3.5 x 30 mm for the three screws that go through the board.
+- Two 4.5 or 5 mm screws with washers, and the right fixing for your wall.
 
-- **Cable ties, 4.8 mm wide, about 200 mm long:** 4 for each joint between levels, 8 for the caps, 2 for the wall.
-- **4 screws of 4 mm with plugs made for your wall.** An ordinary plug doesn't hold in plasterboard: use a stud or
-  a hollow-wall anchor there.
+## Put it together, upside down
 
-## Put it together
+![Upside-down build](renders/build.png)
 
-1. Press the feet into the four lowest legs. Stand them up and lay the first board in the hooks.
-2. Plug the next four legs onto the tongues. They should sit flat on the board.
-3. **Tie every joint:** on each leg, pass a cable tie through the slit in one tongue, out of both sides of the pocket
-   and over the top of the foot. Pull it tight. Without these ties, pulling or climbing can lift the levels apart.
-4. Lay the next board, and repeat. On top, put a cap on all eight tongues, with its tab on the board, and tie each one the same way.
-5. **From three boards up, tie it to the wall.** Mark the plates level with the two rear slits, move the rack away and
-   screw them to the wall upright, with the countersinks facing you. Tie each to a rear tongue of the top level.
+1. **Drill the boards.** On every board but the top one, push the drill guide onto each corner and drill its three 4 mm holes.
+   Widen their mouths a little on the underside, so the screw heads sit flush.
+2. **Start with the top board, face down** on a blanket. Stand a leg on each corner, 2 mm in from both edges, with its two leaning holes
+   against the board. Put the two rear legs at the back. Drill 2.5 mm pilot holes through the leaning holes, **no deeper than 12 mm into the board**, and drive two screws per leg.
+3. **Lay the next board, also face down, on the four feet.** Drive three screws per corner through it into the feet. Stop when they are snug.
+4. **Screw the next four legs onto that board.** They cover the screws you have just driven. Repeat for each level.
+5. **Turn the rack over with two people.**
+6. **From two boards up, fix it to the wall** through the hole in each rear leg, with a washer. The pad behind the hole must touch the wall:
+   if a skirting board holds the rack off, fill the gap with a spacer. Snug is enough.
 
-To move it, empty it, cut the ties and take it apart from the top down.
+| Wall | Fixing |
+| --- | --- |
+| Brick or concrete | a plug and screw |
+| Plasterboard | a screw into a stud, or a hollow-wall anchor rated for the load. **Never an ordinary plug** |
 
 ## Keep in mind
 
-- An empty rack that isn't tied to the wall falls over with a pull of about 2 kg at the top edge.
-- Don't stand, sit or climb on it. Heavy things go at the bottom.
+- It is not a step. Don't stand, sit or climb on it, whatever its height.
+- A rack that isn't fixed to the wall can tip with a light pull at the top.
 - Keep it away from heaters, hot equipment and direct sun.
-- The caps are small enough to choke a toddler, so keep them tied on.
-- The legs stick out 23 mm past the boards on every side.
+- Write the weight limit on the back.
 
 ## The topology optimisation
 
-![From the space allowed to the finished leg](renders/optimisation.png)
+![From a lattice to a smooth leg](renders/optimisation.png)
 
-The leg started as a full 160 x 180 mm plate. A SIMP optimiser (written for this, in
-[`topopt.py`](topology-optimisation/topopt.py)) then moved a fixed amount of plastic to where it made the leg stiffest,
-for six loads at once: the levels above, the shelf's own load, sway both ways, and a push on either hook.
+The optimiser moves a fixed amount of plastic to where it makes the leg stiffest, in 3D, for six loads at once: the weight above, sway along
+each edge and the diagonal, and the bending of a loaded board.
 
-- The optimiser kept 18 % of the plate for the tall leg and 27 % for the short one.
-- I redrew the result as clean tapered bars (21 % and 31 %), which are easier to print and to edit. For the same loads they bend
-  between 26 % less and 25 % more than the raw result, depending on the load.
-- A tall leg weighs 124 g. The same plate, solid, would weigh about 510 g in PETG.
+1. Left free, it gives a **lattice** ([`topopt3d.py`](topology-optimisation/topopt3d.py)). It is stiff, but looks like a pylon.
+2. With one rule, "solid from the corner outwards, no windows", only the curve is left to choose
+   ([`curve3d.py`](topology-optimisation/curve3d.py)). It sways **28 % less than a straight leg of the same weight**.
+3. The finished leg follows that curve. It is a little wider in the middle, for years of load, and at the ends, to carry the screws.
 
-Then the finished 3D shape was checked. The target was a factor of 2.5, with 10-year loads at 35 °C and 1.4 times an even
-share of the weight on one leg:
+The target was a factor of 2.5 for the legs, with 1.4 times an even share of the weight on one leg:
 
-| Check | PETG, 80 kg rack | PLA, 40 kg rack |
+| Check | PETG, 80 kg, 35 °C | PLA, 40 kg, 28 °C |
 | --- | --- | --- |
-| Tall leg, 10 years at 35 °C | 2.9 (buckling) | 2.55 (buckling) |
-| Short leg, 10 years at 35 °C | 5.7 | 2.96 |
-| 5 kg sideways push on one leg | 4.7 | 6.9 |
-| 8 kg kick at mid height | 3.8 | 7.6 |
+| Tall leg, 10 years | 3.3 | 3.9 |
+| Short leg, 10 years | 2.9 | 2.7 |
+| 8 kg kick at mid height | 3.9 | 6.1 |
+| One wall screw takes a 22 kg pull (target 2) | 4.4 | 7.0 |
 
-A second, separate 3D model ([`check_leg3d.py`](topology-optimisation/check_leg3d.py)) was used to cross-check the buckling, and
-[`rack_checks.py`](topology-optimisation/rack_checks.py) has the sag, sway and tipping sums. The 10-year figures are
-extrapolated from short tests, and filaments vary. Not checked: knocks from drops, damp, bad layer bonding, and the wall anchors.
+A second solver ([`check3d.py`](topology-optimisation/check3d.py)) lets the whole rack sway and agrees with these within its own assumptions. The 10-year
+figures are extrapolated from short tests, and filaments vary. Not checked: drops, damp, bad layer bonding, how the screws hold in your board, and the wall itself.
 
 ## Folders
 
 | Folder | What is in it |
 | --- | --- |
-| [`stl/`](stl/) | Print files, for 15 mm and 18 mm boards |
-| [`3mf/`](3mf/) | Legs and feet with their print settings |
+| [`stl/`](stl/) | Print files, already standing the right way up |
+| [`3mf/`](3mf/) | A four-board rack on two plates, with the print settings |
 | [`step/`](step/) | The legs and a whole rack, for Fusion or any other CAD |
 | [`cad/`](cad/) | The parametric source, in Partdown (Claude's 3D Builds), with the stress tests |
 | [`topology-optimisation/`](topology-optimisation/) | The optimiser, its results and the checks |
+
+An earlier version, with lattice legs and cable ties, is in this repository's history.
 
 ## En español: para llevar a la maderería
 
 > Tableros de **MDP melamínico de 15 mm**, cortados a **60 x 30 cm**, todos iguales y a escuadra, con canto en los cuatro lados.
 > De una lámina de 2,44 x 1,83 m salen 24, y de media lámina salen 12.
 
-- Cuatro patas por tablero, impresas **macizas**: 6 paredes y 100 % de relleno.
-- Peso total máximo, con tableros: **80 kg en PETG, 40 kg en PLA+**, y hasta 15 kg por tablero.
-- Pon un amarre plástico de 4,8 mm en cada unión, y desde tres tableros amarra la estantería a la pared.
-- Es un diseño revisado en el computador que nadie ha impreso ni cargado todavía. Prueba primero el ajuste.
+- Cuatro patas por tablero: 5 paredes y 60 % de relleno, sin soportes.
+- Tornillos de drywall de 6 x 1" (3,5 x 25 mm). Se arma boca abajo y todos quedan ocultos.
+- Peso total máximo, con tableros: **80 kg en PETG**, 40 kg en PLA+ (cuartos de menos de 28 °C), y hasta 15 kg por tablero.
+- Desde dos tableros, fíjala a la pared. En drywall no uses un chazo común.
+- Es un diseño revisado en el computador que nadie ha impreso ni cargado todavía.
 
 ## Licence
 
