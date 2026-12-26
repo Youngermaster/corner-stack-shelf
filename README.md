@@ -12,6 +12,7 @@ little, and have someone qualified check it before you rely on it.
 - **Any board** from 15 mm thick, 300 to 800 mm long and 250 to 400 mm deep. The legs don't depend on its size.
 - **Two heights:** 220 mm clear for spools, books and robots, 120 mm for figurines and small things.
 - **One screw size:** 3.5 x 25 mm (6 x 1 in) drywall screws.
+- **Also on [Printables](https://www.printables.com/model/1979695).**
 - **No supports.** The 16 legs of a four-board rack fit on two plates of a 220 x 220 mm bed (Ender-3 V3 KE).
 
 ## What to ask for at the wood shop
