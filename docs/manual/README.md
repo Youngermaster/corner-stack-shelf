@@ -64,7 +64,7 @@ In most pictures the **coloured** parts are the ones you add in that step, and *
 
 ## At the wood shop
 
-<p align="center"><img src="img/board.png" width="50%"></p>
+<p align="center"><img src="img/board.png" width="42%"></p>
 
 Ask for **four boards of 600 x 300 x 15 mm, melamine-faced particleboard (MDP), with edge banding on all four sides**. Ask also for:
 
@@ -86,7 +86,7 @@ Ask for **four boards of 600 x 300 x 15 mm, melamine-faced particleboard (MDP), 
 | 700 x 400 x 15 | 12 | about 1 / 3 to 6 mm |
 | 800 x 400 x 18 | 12 | about 1 / 3 to 6 mm |
 
-Any board from 15 mm thick, 300 to 800 mm long and 250 to 400 mm deep works with the same legs. For 18 mm boards see [Other racks](#other-racks).
+Any board from 15 mm thick, 300 to 800 mm long and 250 to 400 mm deep works with the same legs. For 18 mm boards see [Other racks](#other-racks). **Longer boards need a leg in the middle of each long side too:** the rack of 1200 x 400 mm boards in `cad/main.asm.txt` has them, but it is not in this manual and those legs have no STL file yet.
 
 ## Parts and tools
 
