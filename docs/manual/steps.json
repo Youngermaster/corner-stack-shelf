@@ -1,0 +1,217 @@
+[
+ {
+  "id": "T1",
+  "title": "Drill three holes",
+  "tag": "",
+  "need": [
+   "1 x drill guide",
+   "1 x 4 mm bit"
+  ],
+  "img": "a2-on",
+  "text": "Push the guide onto the square corner until both fences touch the edges. Drill the three holes straight through, into scrap. Then widen the mouths on the side the bit went in."
+ },
+ {
+  "id": "T2",
+  "title": "Screw the foot on",
+  "tag": "",
+  "need": [
+   "1 x short leg, 120 mm",
+   "3 x drywall screw, 3.5 x 25 mm"
+  ],
+  "img": "t3",
+  "text": "Stand the leg on its top, so that the foot with its three holes looks up. Lay the board on it with the widened mouths up and drive three screws. Stop when they are snug. The heads end flush."
+ },
+ {
+  "id": "T3",
+  "title": "Fasten the top",
+  "tag": "",
+  "need": [
+   "2 x drywall screw, 3.5 x 25 mm",
+   "1 x 2.5 mm bit in a long holder"
+  ],
+  "img": "t4",
+  "text": "Take the board off again. Stand the leg on the board, 2 mm in from both edges, with the leaning holes against it. Drill two pilots, **12 mm into the board at most**, and drive two screws."
+ },
+ {
+  "id": "A1",
+  "title": "Mark the undersides",
+  "tag": "x 3",
+  "need": [
+   "3 x board, 600 x 300 x 15 mm"
+  ],
+  "img": "a1",
+  "text": "Choose the nicer face for the top. On the other one, the underside, write the board's number and mark the rear edge. Work with the underside up."
+ },
+ {
+  "id": "A2",
+  "title": "Drill the corners",
+  "tag": "x 12",
+  "need": [
+   "1 x drill guide",
+   "1 x 4 mm bit"
+  ],
+  "img": "a2",
+  "text": "Put scrap underneath, so that the melamine doesn't chip. Push the guide on until both fences touch, hold it there, and drill all three holes. Check the fences again before each hole."
+ },
+ {
+  "id": "A3",
+  "title": "Widen the mouths",
+  "tag": "x 36",
+  "need": [],
+  "img": "a3",
+  "text": "On the underside only. Go slowly and try a screw: its head has to end flush, because the next leg stands on it."
+ },
+ {
+  "id": "B1",
+  "title": "Top board, face down",
+  "tag": "",
+  "need": [
+   "1 x board, 600 x 300 x 15 mm"
+  ],
+  "img": "b1",
+  "text": "Lay it on a blanket on a flat floor, its best face down and the rear edge towards you."
+ },
+ {
+  "id": "B2",
+  "title": "Four legs on their tops",
+  "tag": "",
+  "need": [
+   "1 x rear leg, left",
+   "1 x rear leg, right",
+   "2 x short leg, 120 mm"
+  ],
+  "img": "b2",
+  "text": "The leaning holes go against the board, and the outside corner of each leg to the corner of the board. Rear legs on the edge near you, with their pads towards you."
+ },
+ {
+  "id": "B3",
+  "title": "Pilot holes",
+  "tag": "x 8",
+  "need": [
+   "1 x 2.5 mm bit in a long holder"
+  ],
+  "img": "t4-pilot",
+  "text": "Put tape on the 2.5 mm bit, 24 mm from its point. Drill along the leaning hole until the tape is level with the seat of the screw head: that is 12 mm into the board. **Deeper, and you come out of the top of your shelf.**"
+ },
+ {
+  "id": "B4",
+  "title": "Two screws in each leg",
+  "tag": "",
+  "need": [
+   "8 x drywall screw, 3.5 x 25 mm"
+  ],
+  "img": "b4",
+  "text": "Low speed, lowest clutch setting. Stop when the leg is held tight. Then check the 2 mm once more."
+ },
+ {
+  "id": "C1",
+  "title": "Board on the four feet",
+  "tag": "",
+  "need": [
+   "1 x board, 600 x 300 x 15 mm",
+   "12 x drywall screw, 3.5 x 25 mm"
+  ],
+  "img": "c1",
+  "text": "Board 3 goes on with its underside up and its rear edge towards you. Start all twelve screws with a few turns. Only then tighten them, corner by corner. Snug is enough."
+ },
+ {
+  "id": "C2",
+  "title": "Four tall legs",
+  "tag": "",
+  "need": [
+   "4 x tall leg, 220 mm",
+   "8 x drywall screw, 3.5 x 25 mm"
+  ],
+  "img": "c2",
+  "text": "They stand on the screw heads you have just driven. As in B2 to B4: tops against the board, 2 mm in, two pilots and two screws in each leg."
+ },
+ {
+  "id": "D1",
+  "title": "Board on the four feet",
+  "tag": "",
+  "need": [
+   "1 x board, 600 x 300 x 15 mm",
+   "12 x drywall screw, 3.5 x 25 mm"
+  ],
+  "img": "d1",
+  "text": "The same as C1. Rear edge towards you, on the same side as the pads."
+ },
+ {
+  "id": "D2",
+  "title": "Four tall legs",
+  "tag": "",
+  "need": [
+   "4 x tall leg, 220 mm",
+   "8 x drywall screw, 3.5 x 25 mm"
+  ],
+  "img": "d2",
+  "text": "The same as C2. From here the rack is easier to work on with someone holding it."
+ },
+ {
+  "id": "E1",
+  "title": "Board on the four feet",
+  "tag": "",
+  "need": [
+   "1 x board, 600 x 300 x 15 mm",
+   "12 x drywall screw, 3.5 x 25 mm"
+  ],
+  "img": "e1",
+  "text": "The last board. Start all twelve screws before you tighten any."
+ },
+ {
+  "id": "E2",
+  "title": "Four short legs",
+  "tag": "",
+  "need": [
+   "4 x short leg, 120 mm",
+   "8 x drywall screw, 3.5 x 25 mm"
+  ],
+  "img": "e2",
+  "text": "These are the feet of the rack. When they are on, all 68 screws are in: 8 for the top board and 20 for each of the others."
+ },
+ {
+  "id": "F1",
+  "title": "Two people, one at each end",
+  "tag": "",
+  "need": [],
+  "img": "f1",
+  "text": "The rack weighs about 9 kg, but it is big. Hold it **by the boards**, not by the legs. Lift it clear of the floor, turn it over in the air, and set all four feet down together. Don't roll it over on its legs."
+ },
+ {
+  "id": "F2",
+  "title": "Put it in its place",
+  "tag": "",
+  "need": [],
+  "img": "f2",
+  "text": "Pads to the wall. Push down on each corner: it should not rock. If it does, put something thin and hard under the short foot, not under a board. Look for a gap between the pads and the wall."
+ },
+ {
+  "id": "G1",
+  "title": "Mark the two holes",
+  "tag": "",
+  "need": [],
+  "img": "g1",
+  "text": "Rack in its place, pads against the wall. Mark the wall through both holes with a thin pencil or a nail. The top board is left out of this picture so that you can see the holes."
+ },
+ {
+  "id": "G2",
+  "title": "Drill the wall and set the fixing",
+  "tag": "x 2",
+  "need": [
+   "1 x plug or anchor for your wall"
+  ],
+  "img": "g2",
+  "text": "Move the rack away. Check for pipes and cables, drill for your fixing and push it in flush. Then put the rack back."
+ },
+ {
+  "id": "G3",
+  "title": "One screw and washer in each rear leg",
+  "tag": "x 2",
+  "need": [
+   "1 x wall screw, 4.5 or 5 mm",
+   "1 x washer, 16 mm at most"
+  ],
+  "img": "wall-cut",
+  "text": "Come from the front with a long screwdriver or a long bit: there are 28 cm between the hole and the front leg. **Snug is enough.** The pad has to touch the wall before you tighten, or the screw bends the leg."
+ }
+]

@@ -1,0 +1,35 @@
+% Shared build file, copied in from a toolkit: an edit made here is lost at the next update.
+% Cover without a logo: title, the hero picture, and a charcoal band with the author.
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[BrandBlack] (current page.south west) rectangle ([yshift = 2.9cm]current page.south east);
+  \fill[BrandOrange] ([yshift = 2.9cm]current page.south west) rectangle ([yshift = 3.02cm]current page.south east);
+  \node[anchor = west, font = \sffamily\large\bfseries, text = white]
+    at ([xshift = 2.4cm, yshift = 1.75cm]current page.south west) {\guideauthor\ · \guidehandle};
+  \node[anchor = west, font = \sffamily\normalsize, text = BrandPaper]
+    at ([xshift = 2.4cm, yshift = 1.05cm]current page.south west) {\repoShort};
+  \node[anchor = east, font = \sffamily\large, text = white]
+    at ([xshift = -2.4cm, yshift = 1.4cm]current page.south east) {\placeanddate};
+  \node[anchor = south, inner sep = 0pt] at ([yshift = 3.8cm]current page.south)
+    {\includegraphics[width = 15.5cm, height = 12.2cm, keepaspectratio]{hero.png}};
+\end{tikzpicture}
+
+\vspace*{0.4cm}
+
+\begin{tikzpicture}
+  \fill[BrandOrange] (0, 0) rectangle (0.12, -4.3);
+  \node[anchor = north west, text width = 14.6cm, inner sep = 0pt, align = left] at (0.6, 0) {\hyphenpenalty = 10000%
+    {\sffamily\color{AccentInk}\large\bfseries ASSEMBLY MANUAL · v\guideversion}\par\vspace{0.4cm}
+    {\displayfont\fontsize{36}{41}\selectfont\spaceskip = 0.3em\relax\color{Ink}\guidetitle}\par\vspace{0.4cm}
+    {\sffamily\Large\color{Muted}\guidesubtitle}\par\vspace{0.45cm}
+    {\sffamily\large\color{Ink}By \textbf{\guideauthor}}};
+\end{tikzpicture}
+
+\vspace{0.5cm}
+
+{\sffamily
+\begin{tabular}{@{}>{\color{Muted}}l@{\hspace{1.2em}}l@{}}
+\coverfacts
+\end{tabular}}
+\end{titlepage}

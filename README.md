@@ -12,6 +12,7 @@ little, and have someone qualified check it before you rely on it.
 - **Any board** from 15 mm thick, 300 to 800 mm long and 250 to 400 mm deep. The legs don't depend on its size.
 - **Two heights:** 220 mm clear for spools, books and robots, 120 mm for figurines and small things.
 - **One screw size:** 3.5 x 25 mm (6 x 1 in) drywall screws.
+- **[Assembly manual](docs/manual/README.md)**, step by step with pictures, also as a [PDF](docs/manual/corner-stack-assembly-manual.pdf).
 - **Also on [Printables](https://www.printables.com/model/1979695).**
 - **No supports.** The 16 legs of a four-board rack fit on two plates of a 220 x 220 mm bed (Ender-3 V3 KE).
 
@@ -70,6 +71,8 @@ Print one short leg first and try a screw in it.
 
 ![Upside-down build](renders/build.png)
 
+The short version. The [assembly manual](docs/manual/README.md) has a picture for every step, and a fit test to do first.
+
 1. **Drill the boards.** On every board but the top one, push the drill guide onto each corner and drill its three 4 mm holes.
    Widen their mouths a little on the underside, so the screw heads sit flush.
 2. **Start with the top board, face down** on a blanket. Stand a leg on each corner, 2 mm in from both edges, with its two leaning holes
@@ -123,6 +126,7 @@ figures are extrapolated from short tests, and filaments vary. Not checked: drop
 | [`stl/`](stl/) | Print files, already standing the right way up |
 | [`3mf/`](3mf/) | A four-board rack on two plates, with the print settings |
 | [`step/`](step/) | The legs and a whole rack, for Fusion or any other CAD |
+| [`docs/manual/`](docs/manual/) | The assembly manual: pages, PDF, pictures, and the scripts that draw them |
 | [`cad/`](cad/) | The parametric source, in Partdown (Claude's 3D Builds), with the stress tests |
 | [`topology-optimisation/`](topology-optimisation/) | The optimiser, its results and the checks |
 
@@ -142,3 +146,4 @@ An earlier version, with lattice legs and cable ties, is in this repository's hi
 ## Licence
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Designed with AI help (Claude).
+The manual's typeface, Source Sans Pro by Adobe, is under the [SIL Open Font License 1.1](docs/manual/latex/fonts/README.md).
