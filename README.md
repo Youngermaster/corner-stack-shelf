@@ -127,6 +127,7 @@ figures are extrapolated from short tests, and filaments vary. Not checked: drop
 | [`3mf/`](3mf/) | A four-board rack on two plates, with the print settings |
 | [`step/`](step/) | The legs and a whole rack, for Fusion or any other CAD |
 | [`docs/manual/`](docs/manual/) | The assembly manual: pages, PDF, pictures, and the scripts that draw them |
+| [`video/`](video/) | The build video as a project: storyboard, shot list, and a render with placeholders for the footage |
 | [`cad/`](cad/) | The parametric source, in Partdown (Claude's 3D Builds), with the stress tests |
 | [`topology-optimisation/`](topology-optimisation/) | The optimiser, its results and the checks |
 
