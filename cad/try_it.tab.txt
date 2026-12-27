@@ -1,7 +1,7 @@
 {
  "title": "Try it",
  "show": "world",
- "format": "4.159",
+ "format": "4.160",
  "physics": 8,
  "result": "simulated",
  "place": {
@@ -11,7 +11,6 @@
  "let": {
   "s1": "low_board.zmax",
   "s2": "second_board.zmax",
-  "s3": "third_board.zmax",
   "top": "top_board.zmax"
  },
  "design": {
@@ -22,8 +21,8 @@
    "mass": "1.2 kg",
    "material": "plastic",
    "at": [
-    "-150 mm",
-    "-20 mm",
+    "-470 mm",
+    "-30 mm",
     "s1 + 0.5 mm"
    ],
    "shapes": [
@@ -84,8 +83,8 @@
    "mass": "1.2 kg",
    "material": "plastic",
    "at": [
-    "-75 mm",
-    "-20 mm",
+    "-395 mm",
+    "-30 mm",
     "s1 + 0.5 mm"
    ],
    "shapes": [
@@ -146,8 +145,8 @@
    "mass": "3 kg",
    "material": "plastic",
    "at": [
-    "110 mm",
-    0,
+    "230 mm",
+    "0 mm",
     "s1 + 0.5 mm"
    ],
    "shapes": [
@@ -185,8 +184,8 @@
    "mass": "4 kg",
    "material": "paper",
    "at": [
-    "-130 mm",
-    0,
+    "-350 mm",
+    "0 mm",
     "s2 + 0.5 mm"
    ],
    "shapes": [
@@ -266,8 +265,8 @@
    "mass": "1.5 kg",
    "material": "PLA",
    "at": [
-    "90 mm",
-    "-10 mm",
+    "270 mm",
+    "-20 mm",
     "s2 + 0.5 mm"
    ],
    "shapes": [
@@ -360,16 +359,16 @@
   "plant": {
    "model": "plant",
    "at": [
-    "150 mm",
-    "20 mm",
+    "480 mm",
+    "40 mm",
     "top + 0.5 mm"
    ]
   },
   "mug": {
    "model": "mug",
    "at": [
-    "-150 mm",
-    "-20 mm",
+    "-130 mm",
+    "-30 mm",
     "top + 0.5 mm"
    ]
   },
@@ -377,9 +376,9 @@
    "mass": "40 g",
    "material": "PLA",
    "at": [
-    "-190 mm",
-    "-30 mm",
-    "s3 + 0.5 mm"
+    "-520 mm",
+    "-60 mm",
+    "top + 0.5 mm"
    ],
    "shapes": [
     {
@@ -451,9 +450,9 @@
    "mass": "40 g",
    "material": "PLA",
    "at": [
-    "-120 mm",
-    "-60 mm",
-    "s3 + 0.5 mm"
+    "-440 mm",
+    "-20 mm",
+    "top + 0.5 mm"
    ],
    "shapes": [
     {
@@ -525,9 +524,9 @@
    "mass": "40 g",
    "material": "PLA",
    "at": [
-    "-50 mm",
-    "-30 mm",
-    "s3 + 0.5 mm"
+    "-360 mm",
+    "-60 mm",
+    "top + 0.5 mm"
    ],
    "shapes": [
     {
@@ -599,9 +598,9 @@
    "mass": "40 g",
    "material": "PLA",
    "at": [
-    "20 mm",
-    "-60 mm",
-    "s3 + 0.5 mm"
+    "-280 mm",
+    "-20 mm",
+    "top + 0.5 mm"
    ],
    "shapes": [
     {
@@ -673,9 +672,9 @@
    "mass": "40 g",
    "material": "PLA",
    "at": [
-    "90 mm",
-    "-30 mm",
-    "s3 + 0.5 mm"
+    "150 mm",
+    "-60 mm",
+    "top + 0.5 mm"
    ],
    "shapes": [
     {
@@ -747,9 +746,9 @@
    "mass": "40 g",
    "material": "PLA",
    "at": [
-    "160 mm",
-    "-60 mm",
-    "s3 + 0.5 mm"
+    "240 mm",
+    "-20 mm",
+    "top + 0.5 mm"
    ],
    "shapes": [
     {
@@ -816,6 +815,188 @@
      "color": "#d8c3a5"
     }
    ]
+  },
+  "spool_c": {
+   "mass": "1.2 kg",
+   "material": "plastic",
+   "at": [
+    "-320 mm",
+    "-30 mm",
+    "s1 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "200 mm",
+      "4 mm"
+     ],
+     "at": [
+      "-31 mm",
+      0,
+      "100 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#2a2c30"
+    },
+    {
+     "cylinder": [
+      "180 mm",
+      "56 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "100 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#3f6b5c"
+    },
+    {
+     "cylinder": [
+      "200 mm",
+      "4 mm"
+     ],
+     "at": [
+      "31 mm",
+      0,
+      "100 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#2a2c30"
+    }
+   ]
+  },
+  "tools_b": {
+   "mass": "3 kg",
+   "material": "plastic",
+   "at": [
+    "455 mm",
+    "0 mm",
+    "s1 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "210 mm",
+      "190 mm",
+      "120 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "60 mm"
+     ],
+     "round": "8 mm",
+     "color": "#8a5a3c"
+    },
+    {
+     "box": [
+      "90 mm",
+      "18 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "127 mm"
+     ],
+     "round": "5 mm",
+     "color": "#2a2c30"
+    }
+   ]
+  },
+  "books_b": {
+   "mass": "4 kg",
+   "material": "paper",
+   "at": [
+    "-190 mm",
+    "0 mm",
+    "s2 + 0.5 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "32 mm",
+      "140 mm",
+      "205 mm"
+     ],
+     "at": [
+      "-64 mm",
+      0,
+      "102.5 mm"
+     ],
+     "color": "#b5493c",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "26 mm",
+      "145 mm",
+      "190 mm"
+     ],
+     "at": [
+      "-35 mm",
+      0,
+      "95 mm"
+     ],
+     "color": "#e3c27a",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "36 mm",
+      "138 mm",
+      "208 mm"
+     ],
+     "at": [
+      "-4 mm",
+      0,
+      "104 mm"
+     ],
+     "color": "#3f6b5c",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "24 mm",
+      "142 mm",
+      "180 mm"
+     ],
+     "at": [
+      "26 mm",
+      0,
+      "90 mm"
+     ],
+     "color": "#d8d3c8",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "30 mm",
+      "140 mm",
+      "200 mm"
+     ],
+     "at": [
+      "53 mm",
+      0,
+      "100 mm"
+     ],
+     "color": "#34506e",
+     "round": "2 mm"
+    }
+   ]
   }
  },
  "camera": {
@@ -826,9 +1007,9 @@
   "at": [
    0,
    0,
-   "390 mm"
+   "290 mm"
   ],
-  "span": "1650 mm"
+  "span": "1900 mm"
  },
  "scenes": [
   {
@@ -837,11 +1018,15 @@
    "expect": [
     "books on design",
     "robot on design",
-    "design stays upright"
+    "design stays upright",
+    "spool_a on low_board",
+    "tools on low_board",
+    "mug on top_board",
+    "fig0 on top_board"
    ],
    "inputs": [
-    "280 mm <= main.width <= 420 mm",
-    "500 mm <= main.length <= 800 mm"
+    "350 mm <= main.width <= 450 mm",
+    "1100 mm <= main.length <= 1250 mm"
    ],
    "steps": [
     {
@@ -849,7 +1034,7 @@
      "for": "1.2 s",
      "push": [
       "design",
-      "200 mm",
+      "300 mm",
       "-main.width / 2 + 25 mm",
       "top"
      ],
@@ -885,10 +1070,11 @@
     "fixed": false
    },
    "expect": [
-    "design tips"
+    "design tips",
+    "top_front_left breaks"
    ],
    "inputs": [
-    "280 mm <= main.width <= 420 mm"
+    "350 mm <= main.width <= 450 mm"
    ],
    "steps": [
     {

@@ -1,0 +1,121 @@
+{
+ "title": "Middle leg kicked",
+ "format": "5.160",
+ "target": 2.5,
+ "maxDeflection": "5 mm",
+ "body": "second_front_middle",
+ "inputs": [
+  "second_board.mass + 15 kg",
+  "second_front_middle.height"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d6whq9p2166136261;axis=z;parts=0wqns,2,0 5ppur,1,0 7plx0,1,0 g9swf,1,0 i3t99,3,0 jilz2,6,0 rzddr,2,2 y5yd5,4,0;rzddr:contact=-48,48,-48,-48,48,48 0,54,0,0,54,54 0,220,0,220,0,220;rzddr:material=Melamine board;second_board.mass + 15 kg @ second_board.mass:g1:5109.591 @ second_board.mass+15000=20109.59;second_front_middle.height @ second_front_middle.height:mm1:220 @ second_front_middle.height=220;rzddr:layout=960000,117.5,0,198,110,96,54,220;making=1tbjeze;weighed=1p2qtsp,3xya6z;#=1xbku6y",
+  "touches": "0=1;0:rzddr=1;1=0.28;1:rzddr=0.28;2=0.28;2:rzddr=0.28;3=0.29;3:rzddr=0.29;4=0.28;4:rzddr=0.28;5=1;5:rzddr=1;6=1;6:rzddr=1;7=1;7:rzddr=1;8=1;8:rzddr=1;9=0",
+  "strength": "formed=",
+  "answer": "source=d6whq9p2166136261;axis=z;solid=217325450;strength=1861569475;up=[0,0,1];asked=3584662353;seconds=43",
+  "edges": "1e18pep=z 215.5~220 214~220 near max:220 min:214;100smd5=z 215.5~220 214~220 near max:220 min:214;1xi0a3x=z 215.5~220 0~220 near max:220 max0:214|wing curved [-0.94,0,0] from [-48,0,6] to [-19,4.2,214] 0t7z-m3x4-15-nx5m-@q6bx;shsc9z=z 215.5~220 214~220 near max:220 min:214;1t6bptu=x 0~0 -48~48 middle max0:-9 min1:9,y 7~7 0~54 near min:0 min0:18,z 220~220 220~220 near min:220 min:220|top_lip concave [0,0,1] from [-16,18,214] to [-9,25,220] 0t7z-m3x4-134-li2u-@99zf|top_lip concave [0,0,1] from [9,18,214] to [16,25,220] 0t7z-s0yb-134-dicx-@e6ds;12tgcdw=x -16~-16 -48~48 median min0:-16 min:-48,y 5~5 0~54 near min:0 min0:18,z 220~220 220~220 near min:220 min:220|top_lip concave [0,0,1] from [-16,18,214] to [-9,25,220] 0t7z-m3x4-134-li2u-@99zf;45zmwx=x 16~16 -48~48 median max0:16 max:48,y 5~5 0~54 near min:0 min0:18,z 220~220 220~220 near min:220 min:220|top_lip concave [0,0,1] from [9,18,214] to [16,25,220] 0t7z-s0yb-134-dicx-@e6ds;pe8z73=x 0~0 -48~48 middle max0:-9 min1:9,y 24~24 0~54 near max0:25 min0:18,z 220~220 220~220 near min:220 min:220|top_lip concave [0,0,1] from [-16,18,214] to [-9,25,220] 0t7z-m3x4-134-li2u-@99zf|top_lip concave [0,0,1] from [9,18,214] to [16,25,220] 0t7z-s0yb-134-dicx-@e6ds;11tgtr2=x 0~0 -48~48 middle min:-48 max:48,y 0~0 0~0 near min:0 min:0,z 110~110 0~220 middle min0:6 max0:214|wing curved [-0.94,0,0] from [-48,0,6] to [-19,4.2,214] 0t7z-m3x4-15-nx5m-@q6bx"
+ },
+ "partBox": [
+  [-48,0,0],
+  [48,54,220]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Foot on the board",
+   "faces": [
+    "wing flat [0,0,-1] from [-48,0,0] to [48,54,0] 0t7z-lpm3-45-@n6kv"
+   ]
+  },
+  {
+   "name": "Board, side 1",
+   "faces": [
+    "wing flat [-1,0,0] from [-48,0,214] to [-48,12,220] 0t7z-bt4j-100-8e6o-@2c18"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["215.5 mm","220 mm"]
+   }
+  },
+  {
+   "name": "Board, side 2",
+   "faces": [
+    "wing flat [1,0,0] from [48,0,214] to [48,12,220] 0t7z-bt4j-100-efhr-@2sje"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["215.5 mm","220 mm"]
+   }
+  },
+  {
+   "name": "Board, side 3",
+   "faces": [
+    "wing flat [0,-1,0] from [-48,0,0] to [48,0,220] 0t7z-lpm3-58-@kzlc"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["215.5 mm","220 mm"]
+   }
+  },
+  {
+   "name": "Board, side 4",
+   "faces": [
+    "web_wall flat [0,1,0] from [-3,54,214] to [3,54,220] 0t7z-bt4j-100-l4qe-@6476"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["215.5 mm","220 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Shelves above, middle",
+   "faces": [
+    "wing flat [0,0,1] from [-48,0,220] to [48,54,220] 0t7z-lpm3-45-@ykyr"
+   ],
+   "spot": [0,"7 mm","220 mm"],
+   "force": [0,0,"-75 N"],
+   "supports": false
+  },
+  {
+   "name": "Shelves above, left",
+   "faces": [
+    "wing flat [0,0,1] from [-48,0,220] to [48,54,220] 0t7z-lpm3-45-@ykyr"
+   ],
+   "spot": ["-16 mm","5 mm","220 mm"],
+   "force": [0,0,"-18.75 N"],
+   "supports": false
+  },
+  {
+   "name": "Shelves above, right",
+   "faces": [
+    "wing flat [0,0,1] from [-48,0,220] to [48,54,220] 0t7z-lpm3-45-@ykyr"
+   ],
+   "spot": ["16 mm","5 mm","220 mm"],
+   "force": [0,0,"-18.75 N"],
+   "supports": false
+  },
+  {
+   "name": "Shelves above, web",
+   "faces": [
+    "wing flat [0,0,1] from [-48,0,220] to [48,54,220] 0t7z-lpm3-45-@ykyr"
+   ],
+   "spot": [0,"24 mm","220 mm"],
+   "force": [0,0,"-12.5 N"],
+   "supports": false
+  },
+  {
+   "name": "Kick",
+   "faces": [
+    "wing flat [0,-1,0] from [-48,0,0] to [48,0,220] 0t7z-lpm3-58-@kzlc"
+   ],
+   "spot": [0,0,"110 mm"],
+   "force": [0,"80 N",0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Long top board" {
+  material "Melamine board" (density: 710 kg/m3, modulus: 2500 MPa, yield: 8 MPa)
+  color "#c99a62"
+  made by saw
+  param length = 1200 mm in 800..1250 mm "Length"
+  param width = 400 mm in 250..450 mm "Depth"
+  param thick = 15 mm in 15..19 mm "Thickness"
+  sketch plan on xy { outline = rect(length, width) }
+  board = extrude(plan, thick)
+
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -19,7 +19,7 @@ part "Tall rear leg, left, 220 mm" {
   // The foot lip stands on the board below. Three screws come up into it, from under that board.
   sketch foot_plan on xy { outline = polygon([[0, 0], [reach, 0], [reach, lip], [lip, lip], [lip, reach], [0, reach]], corner: [0.4 mm, 0.4 mm, 6 mm, 7 mm, 6 mm, 0.4 mm]) }
   foot = extrude(foot_plan, 6 mm)
-  sketch boss_plan on xy { outline = circle(d: 11 mm, center: [40 mm, 9 mm]) + circle(d: 11 mm, center: [9 mm, 40 mm]) + rect(16 mm, 16 mm, center: [8 mm, 8 mm], corner: 3 mm) }
+  sketch boss_plan on xy { outline = circle(d: 11 mm, center: [40 mm, 9 mm]) + circle(d: 11 mm, center: [9 mm, 40 mm]) + polygon([[31.8 mm, 9 mm], [36.1 mm, 5 mm], [36.1 mm, 13 mm]]) + polygon([[9 mm, 31.8 mm], [5 mm, 36.1 mm], [13 mm, 36.1 mm]]) + rect(16 mm, 16 mm, center: [8 mm, 8 mm], corner: 3 mm) }
   bosses = extrude(boss_plan, 12.5 mm)
 
   // The top lip carries the board above. It grows out of the wings at less than 45 degrees, so it prints without supports.

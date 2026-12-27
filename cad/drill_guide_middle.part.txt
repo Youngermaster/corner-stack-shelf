@@ -1,0 +1,20 @@
+partdown 3
+part "Middle drill guide" {
+  material "PETG"
+  color "#d9713a"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PLA"
+  param bit = 4 mm in 3..6 mm "Drill bit"
+  let t = 6 mm
+
+  // Push its fence against the board's long edge, with the notch on a pencil line at half the board's length.
+  sketch plate_plan on xy { outline = polygon([[-36 mm, 0 - t], [36 mm, 0 - t], [36 mm, 18 mm], [12 mm, 30 mm], [12 mm, 58 mm], [-12 mm, 58 mm], [-12 mm, 30 mm], [-36 mm, 18 mm]], corner: [3 mm, 3 mm, 6 mm, 6 mm, 3 mm, 3 mm, 6 mm, 6 mm]) }
+  plate = extrude(plate_plan, 10 mm)
+  sketch fence_plan on xy { outline = rect(72 mm, t, center: [0, 0 - t / 2], corner: 2 mm) }
+  fence = extrude(fence_plan, 21 mm)
+  holes = hole(plate.top, at: [[-22 mm, 11 mm], [22 mm, 11 mm], [0, 44 mm]], d: bit + 0.3 mm)
+  // Notches that show where the middle is, on the fence and at the far end.
+  sketch notch_plan on xy { outline = polygon([[-2.5 mm, 0 - t], [2.5 mm, 0 - t], [0, 0.5 mm - t / 2]]) + polygon([[-2.5 mm, 58 mm], [2.5 mm, 58 mm], [0, 54 mm]]) }
+  notches = cut(notch_plan)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

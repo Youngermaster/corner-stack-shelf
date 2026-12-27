@@ -1,6 +1,6 @@
 {
  "title": "Wall screw pulled",
- "format": "5.159",
+ "format": "5.160",
  "target": 2,
  "maxDeflection": "3 mm",
  "body": "top_back_right",
@@ -9,14 +9,14 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=dptb1pw2166136261;axis=z;parts=0y2o0,1,0 jilz2,8,0 qusya,3,1 y5yd5,6,0 yuj32,1,1;qusya:contact=0,66,0,66 -2,66,-2,66 0,120,0,0;yuj32:contact=0,66,0,66 -2,66,-2,66 0,120,120,120;yuj32:material=Melamine board;qusya:material=Melamine board;top_back_right.height @ top_back_right.height:mm1:120 @ top_back_right.height=120;#=1ym41ze",
-  "touches": "0=1;0:yuj32=1;1=1;1:qusya=1;2=0",
+  "loads": "source=d6whq9p2166136261;axis=z;parts=0wqns,2,0 5ppur,1,1 g9swf,1,0 i3t99,4,0 jilz2,6,0 rzddr,2,1 y5yd5,4,0;5ppur:contact=0,66,0,66 -2,66,-2,66 0,220,220,220;rzddr:contact=0,66,0,66 -2,66,-2,66 0,220,0,0;5ppur:material=Melamine board;rzddr:material=Melamine board;top_back_right.height @ top_back_right.height:mm1:220 @ top_back_right.height=220;#=brt98z",
+  "touches": "0=1;0:5ppur=1;1=1;1:rzddr=1;2=0",
   "strength": "formed=",
-  "answer": "source=dptb1pw2166136261;axis=z;solid=1506456534;strength=1861569475;up=[0,0,1];asked=1202802360;seconds=17"
+  "answer": "source=d6whq9p2166136261;axis=z;solid=701129311;strength=1861569475;up=[0,0,1];asked=3442960671;seconds=19"
  },
  "partBox": [
   [0,-2,0],
-  [66,66,120]
+  [66,66,220]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -25,7 +25,7 @@
   {
    "name": "Screwed to the board above",
    "faces": [
-    "wing_y flat [0,0,1] from [0,0,120] to [66,66,120] 0t7z-lpm3-46-@z1vm"
+    "wing_y flat [0,0,1] from [0,0,220] to [66,66,220] 0t7z-lpm3-46-@z1vm"
    ]
   },
   {
@@ -39,7 +39,7 @@
   {
    "name": "Washer of the wall screw",
    "faces": [
-    "wall_boss flat [0,1,0] from [9,10,79] to [25,10,95] 0t7z-lpm3-70-@eq5s"
+    "wall_boss flat [0,1,0] from [9,10,179] to [25,10,195] 0t7z-lpm3-70-@eq5s"
    ],
    "force": [0,"-222 N",0],
    "supports": false
