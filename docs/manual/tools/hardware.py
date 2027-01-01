@@ -1,9 +1,6 @@
 """Places every leg and board of the rack, and draws what the STEP file does not carry: screws, washers, the drill
-guide, bits, plugs and the wall. Upright millimetres, as in step/rack_4_boards.step: z = 0 is the floor, the front is
--y, the wall is at y = +150, left is -x.
-
-The STEP file repeats one leg and one board under one name, so the loader keeps a single mesh of each: this module
-takes that mesh back to the leg's own corner and puts it wherever the rack has one."""
+guides, bits, plugs and the wall. Upright millimetres, as in step/rack_3_boards_120x40.step: z = 0 is the floor, the
+front is -y, the wall is at y = +200, left is -x."""
 import math
 import os
 
@@ -14,16 +11,21 @@ from kit_hardware import box, cyl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STL = os.path.join(HERE, "..", "..", "..", "stl")
-BOARD, SHORT, TALL = 15.0, 120.0, 220.0
+LENGTH, WIDTH, BOARD, SHORT, TALL = 1200.0, 400.0, 15.0, 120.0, 220.0
 LEAN, SEAT = math.radians(12), 12.0                      # the leaning screws: 12 degrees, head 12 mm under the board
-# corner -> outer corner of the leg, its own x direction. Legs stand 2 mm in from the board's edges.
-CORNER = {"fl": ((-298, -148), (1, 0)), "fr": ((298, -148), (0, 1)), "br": ((298, 148), (-1, 0)), "bl": ((-298, 148), (0, -1))}
-LEVELS = [(0.0, SHORT), (135.0, TALL), (370.0, TALL), (605.0, SHORT)]     # foot height, leg length, floor to top
+X, Y = LENGTH / 2 - 2, WIDTH / 2 - 2                     # legs stand 2 mm in from the board's edges
+# place -> origin of the leg, its own x direction. The origin is the outer corner of a corner leg (wings along +x and +y),
+# and the middle of the outside face of a middle leg (its web along +y).
+CORNER = {"fl": ((-X, -Y), (1, 0)), "fr": ((X, -Y), (0, 1)), "br": ((X, Y), (-1, 0)), "bl": ((-X, Y), (0, -1))}
+MIDDLE = {"fm": ((0.0, -Y), (1, 0)), "bm": ((0.0, Y), (-1, 0))}
+PLACE = {**CORNER, **MIDDLE}
+LEVELS = [(0.0, SHORT), (SHORT + BOARD, TALL), (SHORT + TALL + 2 * BOARD, TALL)]       # foot height, leg length, floor to top
+TOP = len(LEVELS)
 
 
 def frame(corner, z=0.0):
     """Leg coordinates (corner at 0, wings along +x and +y) -> rack coordinates."""
-    (cx, cy), (ux, uy) = CORNER[corner]
+    (cx, cy), (ux, uy) = PLACE[corner]
     return np.array([[ux, -uy, 0, cx], [uy, ux, 0, cy], [0, 0, 1, z], [0, 0, 0, 1]], float)
 
 
@@ -81,18 +83,26 @@ def ring(p0, p1, outer, inner, n=36):
 
 
 # --- positions of the screws -------------------------------------------------------------------
-FOOT = [(9.0, 9.0), (40.0, 9.0), (9.0, 40.0)]            # up through the board below, into the foot
+FOOT = [(9.0, 9.0), (40.0, 9.0), (9.0, 40.0)]            # up through the board below, into the foot of a corner leg
+FOOT_M = [(-22.0, 9.0), (22.0, 9.0), (0.0, 42.0)]        # and of a middle leg
+
+
+def feet(place):
+    return FOOT_M if place in MIDDLE else FOOT
 
 
 def foot_screw(corner, z, i, thread=False, length=25.0, board=BOARD):
     """The i-th straight screw of a corner: its head is flush with the underside of the board below the foot at z."""
-    x, y = FOOT[i]
+    x, y = feet(corner)[i]
     return drywall(at(corner, z - board, (x, y, 0)), (0, 0, 1), length, thread)
 
 
 def lean_axis(corner, z, height, which):
-    """(seat point, direction into the board above) of a leaning screw. which: 0 on the x wing, 1 on the y wing."""
+    """(seat point, direction into the board above) of a leaning screw. which: 0 on the x wing, 1 on the y wing;
+    on a middle leg 0 on the left of its web and 1 on the right."""
     t = SEAT * math.tan(LEAN)
+    if corner in MIDDLE:
+        return at(corner, z, ((-37.0, 37.0)[which], 9.0 + t, height - SEAT)), way(corner, (0, -math.sin(LEAN), math.cos(LEAN)))
     p = (54.0, 9.0 + t, height - SEAT) if which == 0 else (9.0 + t, 54.0, height - SEAT)
     d = (0, -math.sin(LEAN), math.cos(LEAN)) if which == 0 else (-math.sin(LEAN), 0, math.cos(LEAN))
     return at(corner, z, p), way(corner, d)
@@ -106,51 +116,53 @@ def lean_screw(corner, z, height, which, thread=False):
 WALL = {"bl": (0, 1, 0), "br": (0, 1, 0)}                # both wall screws run towards +y
 
 
-def wall_hole(corner, z=605.0, height=SHORT):
+def wall_hole(corner, z=LEVELS[-1][0], height=TALL):
     """The middle of the wall hole on the inside face of its boss (10 mm in from the leg's outside)."""
     return at(corner, z, (17, 10, height - 33) if corner == "br" else (10, 17, height - 33))
 
 
 def extra_parts(parts):
     out = {}
-    inv = np.linalg.inv
-    short = parts["Short leg, 120 mm"]
-    tall = parts["Tall leg, 220 mm"]
-    # which corner and height the one kept mesh came from
-    def home(m):
-        b = m.bounds
-        c = ("f" if b[2] < 0 else "b") + ("l" if b[0] < 0 else "r")
-        return m.transform(inv(frame(c, b[4])), inplace=False)
-    legs = {SHORT: home(short), TALL: home(tall)}
-    board = parts["Board"].translate((0, 0, -parts["Board"].bounds[4]), inplace=False)
-    top = parts["Top board"].translate((0, 0, -parts["Top board"].bounds[4]), inplace=False)
+    # The STEP file repeats a name for equal parts, so take one of each, back to its own origin, and place them all from here.
+    one = {}
+    for name in ("Short leg, 120 mm", "Tall leg, 220 mm", "Short middle leg, 120 mm", "Tall middle leg, 220 mm", "Tall rear leg, left, 220 mm", "Tall rear leg, right, 220 mm"):
+        x, y, z = parts[name].center
+        c = ("f" if y < 0 else "b") + ("m" if abs(x) < 100 else "l" if x < 0 else "r")
+        one[name] = parts[name].transform(np.linalg.inv(frame(c, parts[name].bounds[4])), inplace=False)
     for n, (z, h) in enumerate(LEVELS, 1):
-        for c in CORNER:
-            if n == 4 and c in ("bl", "br"):
-                out["rear4_" + c] = parts["Short rear leg, %s, 120 mm" % ("left" if c == "bl" else "right")]
-            else:
-                out["leg%d_%s" % (n, c)] = legs[h].transform(frame(c, z), inplace=False)
+        for c in PLACE:
+            rear = n == TOP and c in ("bl", "br")
+            name = "Tall rear leg, %s, 220 mm" % ("left" if c == "bl" else "right") if rear else "%s %sleg, %d mm" % ("Short" if h == SHORT else "Tall", "middle " if c in MIDDLE else "", h)
+            out[("rear%d_%s" if rear else "leg%d_%s") % (n, c)] = one[name].transform(frame(c, z), inplace=False)
+        board = parts["Long top board" if n == TOP else "Long board"]
+        out["board%d" % n] = board.translate((0, 0, z + h - board.bounds[4]), inplace=False)
+    for n, (z, h) in enumerate(LEVELS, 1):
+        for c in PLACE:
             for i in (0, 1):
                 out["lean%d_%s%d" % (n, c, i)] = lean_screw(c, z, h, i)
             if n > 1:
                 for i in range(3):
                     out["screw%d_%s%d" % (n - 1, c, i)] = foot_screw(c, z, i)
-        out["board%d" % n] = (top if n == 4 else board).translate((0, 0, z + h), inplace=False)
+    home = lambda name, c, z: out[name].transform(np.linalg.inv(frame(c, z)), inplace=False)      # back to the leg's own origin
     # --- single parts, on their own
-    out["legshort"], out["legtall"] = legs[SHORT], legs[TALL]
+    out["legshort"], out["legtall"] = home("leg1_fl", "fl", LEVELS[0][0]), home("leg2_fl", "fl", LEVELS[1][0])
+    out["legmshort"], out["legmtall"] = home("leg1_fm", "fm", LEVELS[0][0]), home("leg2_fm", "fm", LEVELS[1][0])
     read = lambda f: pv.read(os.path.join(STL, f + ".stl")).clean()
     out["guide_part"] = read("drill_guide_4mm")
     out["spacer_part"] = read("wall_spacer_12mm")
-    out["rear_left"], out["rear_right"] = read("rear_leg_short_left"), read("rear_leg_short_right")
+    out["guidem_part"] = read("drill_guide_middle_4mm")
     out["screw_part"] = drywall((0, 0, 0), (1, 0, 0), thread=True)
     out["washer_part"] = ring((0, 0, 0), (0, 0, 1.2), 7.5, 2.7)
     out["wallscrew_part"] = wallscrew((0, 0, 0), (1, 0, 0), 60)
     out["plug_part"] = revolve([(0, 0), (4, 0), (4, 6), (3.6, 7), (4.1, 14), (3.6, 15), (4.1, 22), (3.6, 23), (4.1, 30), (2.6, 40), (0, 40)], (0, 0, 0), (1, 0, 0))
-    out["board_part"] = board
+    out["board_part"] = out["board1"].translate((0, 0, -out["board1"].bounds[4]), inplace=False)
     # --- the drill guide in leg coordinates: the board's corner at 0, its plate at z 0 to 10, its fences up to 21
     g = read("drill_guide_4mm")
     b = g.bounds
     out["guide_local"] = g.translate((-b[0] - 6, -b[2] - 6, -b[4]), inplace=False)      # board corner at 0, plate at z 0..10, fences up
+    g = read("drill_guide_middle_4mm")
+    b = g.bounds
+    out["guidem_local"] = g.translate((-(b[0] + b[1]) / 2, -b[2] - 6, -b[4]), inplace=False)      # board edge at y = 0, its middle at x = 0
     return out
 
 
@@ -175,6 +187,13 @@ def corner_piece(board, corner, size=135.0):
     return cut(m, (0, cy - math.copysign(size, cy), 0), (0, math.copysign(1, cy), 0))
 
 
+def edge_piece(board, place, size=(150.0, 140.0)):
+    """The middle of a long edge, cut out of a board to draw it large."""
+    s = 1 if MIDDLE[place][0][1] > 0 else -1
+    m = cut(cut(board, (-size[0] / 2, 0, 0), (1, 0, 0)), (size[0] / 2, 0, 0), (-1, 0, 0))
+    return cut(m, (0, s * (WIDTH / 2 - size[1]), 0), (0, s, 0))
+
+
 def drill(tip, back, bit=2.5, reach=125.0, shank=11.0, bare=45.0):
     """A bit in a long holder and the nose of the drill behind it. `tip` is the point, `back` the way out."""
     t, d = np.array(tip, float), np.array(back, float)
@@ -188,14 +207,14 @@ def drill(tip, back, bit=2.5, reach=125.0, shank=11.0, bare=45.0):
 
 
 def plate_from_3mf(path):
-    """Every object of a print plate file, name -> mesh, on its bed."""
+    """Every object of an OrcaSlicer project file, name -> mesh, where it stands on the bed."""
     import re
     import zipfile
     text = zipfile.ZipFile(path).read("3D/3dmodel.model").decode()
+    at = [np.array(t.split()[-3:], float) for t in re.findall(r'<item [^>]*transform="([^"]+)"', text)]
     out = {}
-    for n, blk in enumerate(re.split(r"<object ", text)[1:]):
-        v = np.array(re.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', blk), float)
+    for n, blk in enumerate(re.findall(r"<mesh>.*?</mesh>", text, re.S)):
+        v = np.array(re.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', blk), float) + at[n]
         t = np.array(re.findall(r'<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"', blk), int)
-        if len(v):
-            out["leg_%d" % n] = pv.PolyData(v, np.hstack([np.full((len(t), 1), 3), t]).ravel()).clean()
+        out[("guide_%d" if np.ptp(v[:, 2]) < 50 else "leg_%d") % n] = pv.PolyData(v, np.hstack([np.full((len(t), 1), 3), t]).ravel()).clean()
     return out

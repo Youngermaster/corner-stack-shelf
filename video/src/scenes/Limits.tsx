@@ -1,4 +1,4 @@
-/** What the four-board rack can carry, from the README's table. Calculated numbers, and the card says so. */
+/** What the rack can carry, from the README's table. Calculated numbers, and the card says so. */
 import React from "react";
 import { AbsoluteFill } from "remotion";
 
@@ -7,9 +7,9 @@ import { C, FONT, SAFE } from "../kit/theme";
 import { Card } from "../kit/types";
 
 const ROWS: [big: string, what: string, small: string][] = [
-  ["80 kg", "in all, boards included", "PETG, rooms up to 35 °C. PLA+: 40 kg, below 28 °C"],
-  ["15 kg", "per shelf, spread out", "heavy things at the bottom. PLA+: 7 kg"],
-  ["2 screws", "into the wall", "from two boards up, always"],
+  ["15 kg", "on each board, spread out", "PETG legs, rooms up to 35 °C. Heavy things at the bottom"],
+  ["6 legs", "under every board", "the two in the middle carry more than half"],
+  ["2 screws", "into the wall", "always"],
 ];
 
 export const Limits: React.FC<{ card: Card; dur: number }> = ({ card, dur }) => {

@@ -8,17 +8,15 @@ import { Card, picSrc } from "../kit/types";
 
 const PICS: [pic: string, words: string][] = [
   ["b1", "the top board, face down"],
-  ["b2", "four legs"],
+  ["b2", "six legs"],
   ["b4", "two screws each"],
   ["c1", "the next board"],
   ["c2", "the next legs hide the screws"],
-  ["d1", "again"],
-  ["d2", "again"],
-  ["e1", "the last board"],
-  ["e2", "the last four legs"],
+  ["d1", "the last board"],
+  ["d2", "the last six legs"],
 ];
 const START = 0.8;
-const EACH = 0.95;
+const EACH = 1.2;
 const BOX = { right: 90, bottom: 60, width: 1130, height: 940 } as const;
 
 export const Sequence: React.FC<{ card: Card; dur: number }> = ({ card, dur }) => {

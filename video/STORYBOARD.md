@@ -5,7 +5,7 @@ One 16:9 YouTube video, 1920 x 1080 at 30 fps, a little over five minutes. The d
 
 ## Concept
 
-**"Boards + printed corners: no screw shows."** The viewer first sees a clean shelf with no visible
+**"Three boards + printed legs: no screw shows."** The viewer first sees a clean shelf with no visible
 fixings, and wonders how it holds together. The answer is one idea, shown in ten seconds: it is built
 upside down, and each set of legs hides the screws of the board before it. After that, everything is just
 following the steps.
@@ -23,10 +23,10 @@ following the steps.
 | 0:00 | Hook (footage) | A good-looking shelf from cheap boards, and no screws |
 | 0:12 | Title | What it is called |
 | 0:17 | Built upside down (drawn) | The trick: the next legs hide the last screws |
-| 0:30 | What it can carry (drawn) | 80 kg, 15 kg per shelf, the wall, and that it is calculated |
-| 0:40 | Parts, boards, print | It takes a wood shop, a printer and one kind of screw |
-| 1:11 | T, fit test | One leg first: it saves the other fifteen |
-| 1:45 | A, drilling | The guide does the measuring |
+| 0:30 | What it can carry (drawn) | 15 kg per board, six legs, the wall, and that it is calculated |
+| 0:40 | Parts, boards, print | Three boards, a printer and one kind of screw |
+| 1:11 | T, fit test | One leg first: it saves the other seventeen |
+| 1:45 | A, drilling | The guides do the measuring; only the middle needs a pencil line |
 | 2:17 | B, top board | Rear edge towards you, 2 mm in, long bit, 12 mm deep |
 | 2:58 | C, D, E | One full round, then the same twice, fast |
 | 3:46 | F, G | Two people to turn it, two screws into the wall |
@@ -34,7 +34,7 @@ following the steps.
 
 ## Filming notes
 
-- Film the fit test and the first round (T, A, B, C) with care. D and E are cuts of a few seconds.
+- Film the fit test and the first round (T, A, B, C) with care. D is a cut of a few seconds.
 - Build on a plain blanket or floor, with light from one side. The legs are dark: light them, or they turn into
   a black shape.
 - Keep the top-left and both bottom corners free of anything important: overlays sit there.

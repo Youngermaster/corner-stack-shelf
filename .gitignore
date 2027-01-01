@@ -6,3 +6,7 @@ node_modules/
 *.MOV
 *.mov
 *.m4v
+# raw phone pictures carry a location
+IMG_*.jpeg
+IMG_*.JPG
+IMG_*.HEIC
